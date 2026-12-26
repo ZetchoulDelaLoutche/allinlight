@@ -14,6 +14,9 @@ export const vTools = () => `<h1>Tools</h1><p class="doux">Chaque outil part d�
 const place = (f, a, titre) => f ? `<div class="carte place"><div class="tete"><span class="marque">${e(f.marque)}</span>${coeur(f)}</div><h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><p class="petit doux">${e(f.type)} ${statut(f)}</p><button data-a="${a}">Changer</button></div>`
   : `<button class="place libre" data-a="${a}">${titre}</button>`;
 
+// Le projecteur de départ d'un outil, sur une seule ligne.
+const reference = (f, a) => `<section class="carte ref"><div><span class="marque">${e(f.marque)}</span> <h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><br><span class="petit doux">${val.lm(f)} · ${val.kg(f)} · ${val.w(f)} · ${val.zoom(f)}</span></div>${coeur(f)}<button data-a="${a}">Changer</button></section>`;
+
 // ---------- CompareLab ----------
 const LONGS = { 'P Max': 'Puissance maximale', 'Temp Couleur': 'Température de couleur' };
 export function vCompare(a, b) {
@@ -56,7 +59,7 @@ export function vEqua(id, cote, idAutre) {
   if (!f) return `${entete('EquaLab', 'Par quoi remplacer un projecteur ?')}<div class="places">${place(f, 'eq-ref', 'Choisir le projecteur de référence')}</div>`;
   return `${entete('EquaLab', 'Par quoi remplacer ce projecteur ? 100 % : mêmes caractéristiques que la référence.')}
   ${eq.pour ? `<div class="carte remplace"><p>Choisis le projecteur qui remplacera <strong>${e(f.modele)}</strong> dans ta comparaison avec <strong>${e(autre.modele)}</strong>.</p><a class="btn" href="${lienDuel(f.id)}">Annuler</a></div>` : ''}
-  <section class="carte ref"><div><span class="marque">${e(f.marque)}</span> <h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><br><span class="petit doux">${val.lm(f)} · ${val.kg(f)} · ${val.w(f)} · ${val.zoom(f)}</span></div>${coeur(f)}<button data-a="eq-ref">Changer</button></section>
+  ${reference(f, 'eq-ref')}
   <details class="carte reglage" id="eq-reglages" ${eq.ouvert ? 'open' : ''}><summary>Ajuster les paramètres</summary><div class="criteres">${C.REGLAGES.map(curseur).join('')}<div class="cases"><label class="case"><input type="checkbox" id="q-type" data-c="eq-type" ${eq.type ? 'checked' : ''}>Même type (${e(f.type)})</label><label class="case"><input type="checkbox" id="q-fav" data-c="eq-fav" ${eq.fav ? 'checked' : ''}>Favoris</label></div></div></details><div id="eq-r">${resultatsEq()}</div>`;
 }
 export const styleDouble = (p, M) => `--a:${p[0] / M};--b:${p[1] / M}`;
@@ -69,19 +72,19 @@ export function bornesZoom(f) { return f && (f.zmin != null || f.zmax != null) ?
 const REPERES = [[1, 'Clair de lune'], [20, 'Ambiance tamisée'], [150, 'Scène de club, théâtre intimiste'], [500, 'Salle de spectacle, bureau bien éclairé'], [2000, 'Concert, captation vidéo'], [20000, 'Très fort : effet, plein jour couvert'], [Infinity, 'Plein soleil']];
 export function resultatsBeam() {
   const { d, a, lm } = faisceau, D = C.diametre(d, a), lx = lm ? C.luxMoyen(lm, d, a) : null;
-  const H = 220, x0 = 46, x1 = 520, ech = (x1 - x0) / Math.max(d, D * 2.4), xF = x0 + d * ech, r = D / 2 * ech, cy = H / 2;
+  const H = 170, x0 = 46, x1 = 520, ech = (x1 - x0) / Math.max(d, D * 2.4), xF = x0 + d * ech, r = D / 2 * ech, cy = H / 2;
   const rv = Math.min(r, cy - 14);
-  return `<svg class="beam" viewBox="0 0 640 ${H}" role="img" aria-label="Faisceau de ${nb(D, 2)} mètres de diamètre à ${nb(d, 1)} mètres"><defs><linearGradient id="g"><stop offset="0" stop-color="#00e5ff" stop-opacity=".55"/><stop offset="1" stop-color="#00e5ff" stop-opacity=".08"/></linearGradient></defs><path d="M${x0} ${cy - 3}L${xF} ${cy - rv}V${cy + rv}L${x0} ${cy + 3}z" fill="url(#g)"/><rect x="${x0 - 26}" y="${cy - 11}" width="26" height="22" rx="4" fill="#2a2a3b" stroke="#a3a3b8"/><path d="M${xF} ${cy - rv}V${cy + rv}" stroke="#00e5ff" stroke-width="3"/><text x="${xF + 12}" y="${cy + 5}">Ø ${nb(D, 2)} m</text><text x="${(x0 + xF) / 2}" y="${H - 6}" text-anchor="middle">${nb(d, 1)} m</text></svg>
+  return `<svg class="beam" viewBox="0 0 640 ${H}" role="img" aria-label="Faisceau de ${nb(D, 2)} mètres de diamètre à ${nb(d, 1)} mètres"><defs><linearGradient id="g"><stop offset="0" stop-color="#00e5ff" stop-opacity=".55"/><stop offset="1" stop-color="#00e5ff" stop-opacity=".08"/></linearGradient></defs><path d="M${x0} ${cy - 3}L${xF} ${cy - rv}V${cy + rv}L${x0} ${cy + 3}z" fill="url(#g)"/><rect x="${x0 - 26}" y="${cy - 11}" width="26" height="22" rx="4" fill="#2a2a3b" stroke="#a3a3b8"/><path d="M${xF} ${cy - rv}V${cy + rv}" stroke="#00e5ff" stroke-width="3"/><text x="${xF + 12}" y="${cy + 5}">Ø ${nb(D, D < 10 ? 2 : 1)} m</text><text x="${(x0 + xF) / 2}" y="${H - 6}" text-anchor="middle">${nb(d, 1)} m</text></svg>
   <div class="chiffres"><div><strong>${nb(D, 2)} m</strong><span>Diamètre</span></div><div><strong>${lx ? nb(lx) + ' lx' : '?'}</strong><span>Éclairement moyen</span></div><div><strong>${lx ? nb(C.candelaMoyen(lm, a) / 1000) + ' kcd' : '?'}</strong><span>Intensité moyenne</span></div><div><strong>${nb(Math.PI * D * D / 4, 1)} m²</strong><span>Surface éclairée</span></div></div>
-  ${lx ? `<p>Repère : <strong>${REPERES.find(r => lx <= r[0])[1].toLowerCase()}</strong>.</p><table><tr><th>Distance</th><th class="num">Diamètre</th><th class="num">Éclairement</th></tr>${[5, 10, 15, 20].map(m => `<tr><td>${m} m</td><td class="num">${nb(C.diametre(m, a), 1)} m</td><td class="num">${nb(C.luxMoyen(lm, m, a))} lx</td></tr>`).join('')}</table><p class="petit doux" style="margin-top:12px">Ordre de grandeur : le calcul étale tout le flux dans le disque. En vrai, le centre est plus fort et le flux baisse souvent aux zooms serrés. Pour un chiffre exact, prends le rapport photométrique du constructeur.</p>` : '<p class="doux">Le flux de ce projecteur est inconnu. Saisis-le pour estimer l’éclairement.</p>'}`;
+  ${lx ? `<p>Repère : <strong>${REPERES.find(r => lx <= r[0])[1].toLowerCase()}</strong>.</p><table><tr><th>Distance</th><th class="num">Diamètre</th><th class="num">Éclairement</th></tr>${[5, 10, 15, 20].map(m => `<tr><td>${m} m</td><td class="num">${nb(C.diametre(m, a), 1)} m</td><td class="num">${nb(C.luxMoyen(lm, m, a))} lx</td></tr>`).join('')}</table>` : '<p class="doux">Le flux de ce projecteur est inconnu. Saisis-le pour estimer l’éclairement.</p>'}`;
 }
 export function vBeam(id) {
   const f = fiche(id), [m, M] = bornesZoom(f);
   if (faisceau.id !== (f?.id || '')) { faisceau.id = f?.id || ''; faisceau.lm = f?.lm ?? null; }
   faisceau.a = Math.min(M, Math.max(m, faisceau.a));
-  const g = (k, l, a, b, u) => `<label>${l}<span class="regle"><input type="range" id="b-${k}" data-c="beam" data-k="${k}" min="${a}" max="${b}" step="0.5" value="${faisceau[k]}"><output id="bo-${k}">${nb(faisceau[k], 1)} ${u}</output></span></label>`;
-  return `${entete('BeamLab', 'La taille et la force d’un faisceau à une distance donnée.')}<div class="places">${place(f, 'beam-ref', 'Choisir un projecteur')}</div><section class="carte">
-  ${g('d', 'Distance', 1, 60, 'm')}${m === M ? `<p>Angle fixe : ${nb(m, 1)}°</p>` : g('a', f && f.zmin != null ? 'Zoom' : 'Angle, zoom inconnu ou projecteur virtuel', m, M, '°')}<label>Flux (lm)<input id="b-lm" data-c="beam" data-k="lm" inputmode="numeric" value="${e(faisceau.lm)}" placeholder="Inconnu" style="max-width:180px;display:block"></label></section><section id="beam-r">${resultatsBeam()}</section>`;
+  const g = (k, l, a, b, u) => `<label><span>${l}</span><span class="regle"><input type="range" id="b-${k}" data-c="beam" data-k="${k}" min="${a}" max="${b}" step="0.5" value="${faisceau[k]}"><output id="bo-${k}">${nb(faisceau[k], 1)} ${u}</output></span></label>`;
+  return `${entete('BeamLab', 'La taille et la force d’un faisceau à une distance donnée.')}<div class="banc"><div>${f ? reference(f, 'beam-ref') : place(f, 'beam-ref', 'Choisir un projecteur')}<section class="carte reglages">
+  ${g('d', 'Distance', 1, 60, 'm')}${m === M ? `<p>Angle fixe : ${nb(m, 1)}°</p>` : g('a', f && f.zmin != null ? 'Zoom' : 'Angle', m, M, '°')}${f && f.zmin == null && f.zmax == null ? '<p class="petit doux">Zoom inconnu sur cette fiche : règle l’angle à la main.</p>' : ''}<label><span>Flux (lm)</span><input id="b-lm" data-c="beam" data-k="lm" inputmode="numeric" value="${e(faisceau.lm)}" placeholder="Inconnu"></label></section></div><section id="beam-r">${resultatsBeam()}</section></div><details class="petit doux"><summary>Comment lire ces valeurs</summary><p>Ordre de grandeur : le calcul étale tout le flux dans le disque. En vrai, le centre est plus fort et le flux baisse souvent aux zooms serrés. Pour un chiffre exact, prends le rapport photométrique du constructeur.</p></details>`;
 }
 
 // ---------- HangLab et DMX Count : deux outils, deux listes ----------
