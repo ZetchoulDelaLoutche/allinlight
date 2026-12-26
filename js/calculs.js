@@ -61,7 +61,7 @@ export function electricite(show, index) {
 
 // Adresse chaque machine. Une machine ne chevauche jamais deux univers.
 export function patch(show, index) {
-  let univers = show.univers || 1, adresse = 1, canaux = 0;
+  let univers = show.univers || 1, adresse = show.depart || 1, canaux = 0;
   const machines = [], sansMode = [];
   let premier = true;
   for (const p of show.positions) {
@@ -81,27 +81,33 @@ export function patch(show, index) {
   return { machines, sansMode, canaux, univers: new Set(machines.map(m => m.univers)).size };
 }
 
-export function materiel(show, index, stock) {
-  const tot = new Map();
-  for (const p of show.positions) for (const l of p.lignes) tot.set(l.fid, (tot.get(l.fid) || 0) + l.q);
-  return [...tot].filter(([, q]) => q > 0).map(([fid, q]) => {
-    const sortie = q + Math.ceil(q * show.spare / 100);
-    const s = stock[fid];
-    return { fid, f: index.get(fid), q, sortie, stock: s, manque: s == null ? null : Math.max(0, sortie - s) };
-  });
-}
-
-// Compare uniquement les critères connus des deux côtés, et dit combien il y en a.
-export function equivalents(ref, fiches) {
-  const cles = ['lm', 'kg', 'w', 'zmin', 'zmax'];
-  return fiches.filter(f => f.id !== ref.id && f.type === ref.type).map(f => {
-    const c = cles.filter(k => ref[k] && f[k]);
-    const score = c.reduce((a, k) => a + 1 - Math.abs(f[k] - ref[k]) / Math.max(f[k], ref[k]), 0) / (c.length || 1);
-    return { f, score, criteres: c.length };
-  }).filter(x => x.criteres >= 2).sort((a, b) => b.criteres - a.criteres || b.score - a.score).slice(0, 8);
+// Critères d'EquaLab : une machine passe si chaque critère actif tombe dans sa plage.
+// Une donnée manquante n'est ni un oui ni un non : la machine est rangée à part.
+// Le zoom est une plage : celle du projecteur doit tenir entre les deux curseurs. Élargir ajoute donc toujours des projecteurs.
+export const CRITERES = ['lm', 'kg', 'w', 'zmin', 'zmax'];
+export const REGLAGES = ['lm', 'kg', 'w', 'zoom'];
+const connu = (f, k) => k === 'zoom' ? f.zmin != null && f.zmax != null : f[k] != null;
+const dedans = (f, k, [a, b]) => k === 'zoom' ? f.zmin >= a - 1e-9 && f.zmax <= b + 1e-9 : f[k] >= a - 1e-9 && f[k] <= b + 1e-9;
+export const plage = (v, tol = .35) => v == null ? null : [v * (1 - tol), v * (1 + tol)];
+export const plageZoom = (f, tol = .35) => connu(f, 'zoom') ? [f.zmin * (1 - tol), f.zmax * (1 + tol)] : null;
+export function equivalents(ref, fiches, plages, memeType = true) {
+  const actifs = REGLAGES.filter(k => plages[k]), oui = [], incompletes = [];
+  for (const f of fiches) {
+    if (f.id === ref.id || (memeType && f.type !== ref.type)) continue;
+    const connus = actifs.filter(k => connu(f, k));
+    if (connus.some(k => !dedans(f, k, plages[k]))) continue;
+    const compares = CRITERES.filter(k => f[k] != null && ref[k] != null);
+    // Correspondance : moyenne des ressemblances sur ce que les deux fiches connaissent. Un type différent compte comme une ressemblance nulle.
+    const autreType = f.type !== ref.type ? 1 : 0;
+    const ecart = (autreType + compares.reduce((a, k) => a + Math.abs(f[k] - ref[k]) / Math.max(f[k], ref[k], 1e-9), 0)) / (compares.length + autreType || 1);
+    const x = { f, score: compares.length ? 1 - ecart : 0, compares: compares.length, sur: CRITERES.filter(k => ref[k] != null).length, manque: actifs.length - connus.length };
+    if (!x.manque) oui.push(x); else if (connus.length) incompletes.push(x);
+  }
+  const tri = (a, b) => a.manque - b.manque || b.score - a.score;
+  return { oui: oui.sort(tri), incompletes: incompletes.sort(tri) };
 }
 
 export const diametre = (distance, angle) => 2 * distance * Math.tan(angle * Math.PI / 360);
-export const lux = (candela, distance) => candela / distance ** 2;
-export const dip = a => Array.from({ length: 9 }, (_, i) => !!(a >> i & 1)); // interrupteurs 1 à 9
-export const undip = t => t.reduce((a, on, i) => a + (on ? 2 ** i : 0), 0);
+// Éclairement moyen si tout le flux tombait uniformément dans le disque : un ordre de grandeur.
+export const luxMoyen = (lm, distance, angle) => lm / (Math.PI * (diametre(distance, angle) / 2) ** 2);
+export const candelaMoyen = (lm, angle) => lm / (2 * Math.PI * (1 - Math.cos(angle * Math.PI / 360)));

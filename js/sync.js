@@ -52,10 +52,11 @@ async function api(methode, corps, cle = jeton, d = depot()) {
 }
 
 export async function demarrer() {
-  if (!base) {
-    const r = await fetch(FICHIER, { cache: 'no-cache' });
-    if (!r.ok) throw new Error('Catalogue introuvable (data/catalogue.json).');
-    retenir(valider(await r.json()));
+  // Sans dépôt GitHub (sur le Mac), le fichier du dossier fait foi à chaque ouverture.
+  if (!base || !depot()) {
+    const r = await fetch(FICHIER, { cache: 'no-cache' }).catch(() => ({ ok: false }));
+    if (r.ok) retenir(valider(await r.json()));
+    else if (!base) throw new Error('Catalogue introuvable (data/catalogue.json).');
   }
   recalculer();
   synchroniser();

@@ -1,46 +1,36 @@
 # ALLIN LIGHT
 
-Préparation lumière pour le spectacle : un show, son matériel par position, et ce qu'on en déduit (poids, circuits, patch DMX, liste de sortie). By TCHLDSGN.
+Catalogue de projecteurs et outils techniques pour le spectacle. Le catalogue et ses fiches sont au centre ; chaque outil part d'une fiche et y ramène. By TCHLDSGN.
 
-## Mise en ligne (une seule fois)
+- **Catalogue** : par marque ou en liste, avec recherche, filtres et tri
+- **Fiche projecteur** : caractéristiques, cœur pour les favoris, accès direct à chaque outil
+- **Favoris** : tes projecteurs habituels, aussi proposés en premier dans les outils
+- **Tools** : CompareLab, EquaLab, BeamLab, HangLab et DMX Count (chacun a sa propre liste de projecteurs)
 
-### 1. Créer le dépôt
-1. Sur github.com, bouton **+** en haut à droite, puis **New repository**.
-2. Nom : `alllight`. Visibilité : **Public**. Puis **Create repository**.
+Les favoris et les listes des outils restent dans le navigateur de chaque appareil. Seul le catalogue est partagé.
 
-Public veut dire que tout le monde peut lire le code et le catalogue. Personne d'autre que toi ne peut les modifier. Tes shows et ton stock n'y sont pas.
+## Mettre le site à jour
+1. Ouvre la page d'envoi du dépôt : https://github.com/ZetchoulDelaLoutche/allinlight/upload/main
+2. Dans le Finder, entre dans le dossier `AllinLight`, sélectionne **tout son contenu** (Cmd + A) et glisse-le dans la page.
+3. **Commit changes**. Le site se met à jour en une ou deux minutes.
 
-### 2. Envoyer les fichiers
-1. Sur la page du dépôt, clique sur **uploading an existing file**.
-2. Ouvre le dossier `alllight` du Mac, sélectionne **tout son contenu** (Cmd + A) et glisse-le dans la page. Il faut glisser le contenu, pas le dossier.
-3. **Commit changes**.
+Attention : cet envoi remplace aussi `data/catalogue.json`. Si des fiches ont été modifiées depuis l'appli, récupère d'abord la version en ligne de ce fichier.
 
-### 3. Activer le site
-1. **Settings**, puis **Pages** dans la colonne de gauche.
-2. Source : **Deploy from a branch**. Branche : **main**, dossier **/(root)**, puis **Save**.
-3. Après une ou deux minutes, le site est à l'adresse `https://TON-COMPTE.github.io/alllight/`
-
-### 4. Créer la clé de modification
-1. Ta photo de profil, **Settings**, tout en bas **Developer settings**, **Personal access tokens**, **Fine-grained tokens**, **Generate new token**.
-2. Nom : `ALLIN LIGHT`. Expiration : un an, par exemple.
-3. **Repository access** : **Only select repositories**, puis choisis `alllight`.
-4. **Permissions** : ajoute **Contents** en **Read and write**. Rien d'autre.
-5. **Generate token**, et copie la clé (`github_pat_…`). GitHub ne la montre qu'une fois.
-
-### 5. Relier chaque appareil
-1. Ouvre le site sur l'ordinateur, puis **Réglages**, **Relier cet appareil**.
-2. Colle la clé et choisis ton mot de passe de modification.
-3. Fais la même chose sur le téléphone. Sur iPhone : bouton Partager, **Sur l'écran d'accueil**.
+## Modifier les fiches depuis l'appli
+1. Sur GitHub : photo de profil, **Settings**, **Developer settings**, **Personal access tokens**, **Fine-grained tokens**, **Generate new token**.
+2. **Only select repositories** : `allinlight`. **Permissions** : **Contents** en **Read and write**, rien d'autre.
+3. Sur chaque appareil, ouvre le site, puis **Réglages** dans le menu, **Relier cet appareil** : colle la clé et choisis ton mot de passe.
 
 N'envoie jamais la clé à quelqu'un et ne l'écris pas dans un fichier du projet. Appareil perdu : supprime la clé sur GitHub et crées-en une autre.
 
-## Au quotidien
-- **Ajouter ou corriger une fiche** : depuis l'appli. Sans réseau, elle attend et part dès que possible.
-- **Annuler une erreur** : chaque modification est dans l'historique de `data/catalogue.json` sur GitHub.
-- **Tester sur le Mac** : un double-clic sur `index.html` ne suffit pas. Dans le Terminal, depuis ce dossier : `python3 -m http.server 8080`, puis ouvre http://localhost:8080
+## Travailler en local
+Double-clique sur `AllinLight.html` : toute l'appli est dans ce seul fichier, sans connexion. Il est fabriqué à partir des autres fichiers du dossier, qui restent la référence.
 
 ## Fichiers
+- `js/catalogue.js` : accueil, marques, listes, fiches, favoris
+- `js/outils.js` : les outils
 - `js/calculs.js` : tous les calculs
+- `js/commun.js` : favoris, listes des outils, choix d'un projecteur, icônes
 - `js/sync.js` : lecture et écriture sur GitHub
-- `js/app.js` : les écrans
+- `js/app.js` : navigation et actions
 - `data/catalogue.json` : les fiches projecteurs

@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALLIN LIGHT</title>
-<meta name="claude:search" content="ALLIN LIGHT, application de préparation lumière pour le spectacle : on compose un show, elle calcule charge, circuits électriques, patch DMX et liste de matériel, avec un catalogue de projecteurs modifiable. Interface sombre, accent cyan.">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="claude:search" content="ALLIN LIGHT, catalogue de projecteurs de spectacle avec fiches techniques et favoris. Des outils partent de chaque fiche : comparaison, équivalents, faisceau, poids et circuits d’un pont, canaux DMX. Interface sombre, accent cyan.">
+<meta name="description" content="Catalogue de projecteurs et outils techniques pour professionnels du spectacle, by TCHLDSGN.">
+<meta name="theme-color" content="#0b0c0f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,13 +14,16 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="#shows"><img src="icon.svg" alt="" width="20" height="20"> ALLIN <b>LIGHT</b></a>
-  <nav id="nav" aria-label="Navigation principale">
-    <a href="#shows">Shows</a><a href="#catalogue">Catalogue</a><a href="#outils">Outils</a><a href="#reglages">Réglages</a>
-  </nav>
+  <button id="retour" data-a="retour" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>Retour</button>
+  <a class="logo" href="#accueil"><img src="icon.svg" alt="" width="20" height="20"> ALLIN <b>LIGHT</b></a>
   <button id="sync" data-a="sync" aria-live="polite"></button>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
+  <nav id="nav" aria-label="Navigation principale" hidden>
+    <a href="#accueil">Accueil</a><a href="#catalogue">Catalogue</a><a href="#favoris">Favoris</a><a href="#tools">Tools</a><a href="#reglages">Réglages</a>
+  </nav>
 </header>
 <main id="vue"><p class="vide">Chargement…</p></main>
+<footer>ALLIN LIGHT by TCHLDSGN</footer>
 <dialog id="boite"></dialog>
 <div id="toast" role="status"></div>
 <script type="module" src="js/app.js"></script>
