@@ -81,9 +81,11 @@ const ACTIONS = {
   'cmp-inverse': () => { const [, a, b] = route(); aller(`#comparelab/${b}/${a}`); },
   'eq-ref': () => choisirProjecteur('Projecteur de référence', id => { fermer(); aller('#equalab/' + [id, ...route().slice(2)].join('/')); }), 'eq-plus': () => { O.eq.n += 40; $('#eq-r').innerHTML = O.resultatsEq(); },
   'beam-ref': () => choisirProjecteur('Projecteur', id => { fermer(); aller('#beamlab/' + id); }),
-  ajout: () => choisirProjecteur('Ajouter un projecteur', id => { const q = ajouter(ici(), id); dessiner(); toast(`${q} × ${fiche(id).modele}`); }),
+  ajout: () => choisirProjecteur('Ajouter un projecteur', id => { fermer(); const q = ajouter(ici(), id); dessiner(); $('[data-a=ajout]').focus({ preventScroll: true }); toast(`${q} × ${fiche(id).modele}`); }),
   vider: async () => { const l = ici(); if (await confirmer('Vider la liste ?', `Tous les projecteurs seront retirés de ${l === dmx ? 'DMX Count. HangLab' : 'HangLab. DMX Count'} n’est pas touché.`, 'Vider')) { l.lignes = []; sauverListes(); dessiner(); } },
-  q: b => { const L = ici().lignes, l = L[b.dataset.i]; l.q = Math.min(999, l.q + +b.dataset.d); if (l.q < 1) L.splice(b.dataset.i, 1); sauverListes(); dessiner(); },
+  // À zéro, la ligne reste avec son mode : seule la corbeille la retire.
+  q: b => { const l = ici().lignes[b.dataset.i]; l.q = Math.max(0, Math.min(999, l.q + +b.dataset.d)); sauverListes(); dessiner(); },
+  'ligne-suppr': b => { const [l] = ici().lignes.splice(b.dataset.i, 1); sauverListes(); dessiner(); toast(`${fiche(l.fid).modele} retiré de la liste`); },
   csv: () => { const q = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }; telecharger('patch.csv', '\ufeff' + [['N°', 'Projecteur', 'Mode', 'Canaux', 'Univers', 'Adresse'], ...O.calculDmx().machines.map(m => [m.n, nomF(m.f), m.mode.nom, m.mode.ch, m.univers, m.adresse])].map(r => r.map(q).join(';')).join('\r\n'), 'text/csv'); },
   vue: b => { K.filtre.vue = b.dataset.k; S.ecrire('vue', b.dataset.k); dessiner(); },
   tri: b => { const f = K.filtre, k = b.dataset.k; f.tri === k ? f.sens > 0 ? f.sens = -1 : (f.tri = '', f.sens = 1) : (f.tri = k, f.sens = 1); majListe(); },
@@ -107,7 +109,7 @@ const OK = {
 const BORNES = { cos: [.3, 1], marge: [10, 100], calibre: [1, 400], univers: [1, 9999], depart: [1, 512], kgAccroche: [0, 100], kgPont: [0, 20000] };
 const CHANGE = {
   pont: t => { const k = t.dataset.k, n = lireNb(t.value), [a, b] = BORNES[k]; if (n == null || n < a || n > b) toast(`Entre ${nb(a, 1)} et ${nb(b)}`); else ici()[k] = k === 'univers' || k === 'depart' ? Math.round(n) : n; },
-  q: t => { const n = Math.min(999, Math.round(lireNb(t.value) ?? 1)); const L = ici().lignes; n < 1 ? L.splice(t.dataset.i, 1) : L[t.dataset.i].q = n; },
+  q: t => { const n = lireNb(t.value); if (n != null) ici().lignes[t.dataset.i].q = Math.min(999, Math.round(n)); },
   mode: t => { Object.assign(dmx.lignes[t.dataset.i], { mode: t.value, ch: null }); },
   ch: t => { const n = lireNb(t.value); if (n > 512) return toast('512 canaux au maximum'); dmx.lignes[t.dataset.i].ch = n ? Math.round(n) : null; },
 };

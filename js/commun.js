@@ -33,6 +33,7 @@ export const ICONES = {
   comparelab: trait('<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/>'),
   equalab: trait('<path d="M5 9h14M5 15h14"/><circle cx="9" cy="9" r="2.2"/><circle cx="15" cy="15" r="2.2"/>'),
   beamlab: trait('<path d="M3 10h4v4H3zM7 11l13-6M7 13l13 6"/><ellipse cx="20" cy="12" rx="1.5" ry="7"/>'),
+  corbeille: trait('<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5"/>'),
   hanglab: trait('<path d="M3 5h18M3 9h18M3 9l4-4 4 4 4-4 4 4M8 9v4M16 9v4"/><path d="M5.5 18a2.5 2.5 0 0 1 5 0zM13.500 18a2.5 2.5 0 0 1 5 0z"/>'),
   dmxcount: trait('<circle cx="12" cy="12" r="8"/><path d="M8.5 13h.01M10 9.5h.01M14 9.5h.01M15.5 13h.01M12 15.5h.01" stroke-width="2.6"/>'),
 };
