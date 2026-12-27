@@ -2,7 +2,7 @@
 import * as S from './sync.js';
 import * as K from './catalogue.js';
 import * as O from './outils.js';
-import { $, e, nb, s, slug, lireNb, nomF, fiche, toast, boite, fermer, confirmer, choisirProjecteur, choixSaisi, choisi, basculerFavori, listeFavoris, pont, dmx, sauverListes, ajouter } from './commun.js';
+import { $, e, nb, s, slug, lireNb, nomF, fiche, toast, boite, fermer, confirmer, choisirProjecteur, choixSaisi, choisi, basculerFavori, listeFavoris, pont, dmx, sauverListes, ajouter, reduirePhoto } from './commun.js';
 
 const aller = h => { location.hash === h ? dessiner() : location.hash = h; };
 const route = () => location.hash.slice(1).split('/').map(x => { try { return decodeURIComponent(x); } catch { return x; } });
@@ -59,6 +59,13 @@ const demanderCle = () => { const d = S.depot() || {}; demander('Relier cet appa
 function telecharger(nom, t, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type })); a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 
 
+// La date force les appareils à charger la nouvelle photo.
+function enregistrerPhoto(id, image, credit) {
+  const { photo, credit: ancien, ...f } = fiche(id);
+  S.enregistrer(id, image ? { ...f, photo: `photos/${id}.jpg?v=${Date.now()}`, ...(credit && { credit }) } : f, image).then(() => toast(S.nbAttente() ? 'Enregistré ici, en attente d’envoi' : image ? 'Photo enregistrée et partagée' : 'Photo retirée'));
+}
+const demanderPhoto = f => demander(`Photo : ${e(nomF(f))}`, `<label class="large">Image<input id="b-photo" type="file" accept="image/*" required></label><label class="large">Crédit, facultatif<input id="b-credit" maxlength="80" placeholder="Nom de l’auteur ou de la marque"></label><p class="large petit doux" style="margin:0">Le site est public : choisis une photo que tu as prise, ou que tu as le droit de publier.</p><input type="hidden" id="b-fiche" value="${e(f.id)}">`, 'photo', 'Enregistrer');
+
 // ---------- Actions ----------
 const ici = () => route()[0] === 'dmxcount' ? dmx : pont; // la liste de l'outil ouvert
 const cmp = (i, id) => { const p = route().slice(1); p[i] = id; aller('#comparelab/' + [p[0] || '', p[1] || ''].join('/').replace(/\/$/, '')); };
@@ -94,7 +101,9 @@ const ACTIONS = {
   'filtre-zero': () => { Object.assign(K.filtre, { q: '', type: '', marques: [], v: false, fav: false, n: 60 }); dessiner(); },
   'fiche-nouv': () => pourModifier(() => aller('#nouvelle')),
   'fiche-modif': b => pourModifier(() => aller('#modif/' + b.dataset.f)),
-  'fiche-suppr': async b => { const f = fiche(b.dataset.f); if (await confirmer('Supprimer cette fiche ?', `${e(nomF(f))} disparaîtra du catalogue sur tous les appareils.`, 'Supprimer')) { history.replaceState(null, '', '#catalogue'); pile[pile.length - 1] = page = '#catalogue'; try { S.enregistrer(f.id, null); } catch (x) { toast(x.message); } dessiner(); } },
+  photo: b => pourModifier(() => demanderPhoto(fiche(b.dataset.f))),
+  'photo-suppr': b => pourModifier(async () => { const f = fiche(b.dataset.f); if (await confirmer('Retirer la photo ?', `La fiche ${e(nomF(f))} n’aura plus de photo, sur tous les appareils.`, 'Retirer')) try { enregistrerPhoto(f.id, null); } catch (x) { toast(x.message); } }),
+  'fiche-suppr': async b => { const f = fiche(b.dataset.f); if (await confirmer('Supprimer cette fiche ?', `${e(nomF(f))} disparaîtra du catalogue sur tous les appareils.`, 'Supprimer')) { history.replaceState(null, '', '#catalogue'); pile[pile.length - 1] = page = '#catalogue'; try { S.enregistrer(f.id, null, S.photo(f) ? null : undefined); } catch (x) { toast(x.message); } dessiner(); } },
   sync: () => S.nbAttente() && !S.deverrouille() ? pourModifier(() => S.synchroniser()) : S.depot() ? S.synchroniser() : aller('#reglages'),
   connecter: demanderCle, ouvrir: demanderMdp, verrou: () => S.verrouiller(),
   continuer: () => { fermer(); const f = suite; suite = null; f?.(); },
@@ -103,6 +112,11 @@ const ACTIONS = {
 const majListe = () => { const l = $('#liste'); if (!l) return dessiner(); l.innerHTML = K.liste(l.dataset.m); };
 const OK = {
   recherche: () => { Object.assign(K.filtre, { q: $('#h-q').value, type: '', marques: [], v: false, fav: false, n: 60 }); aller('#projecteurs'); },
+  photo: async () => {
+    const id = $('#b-fiche').value, credit = $('#b-credit').value.trim();
+    try { enregistrerPhoto(id, await reduirePhoto($('#b-photo').files[0]), credit); } catch (x) { throw Object.assign(x, { status: 1 }); }
+    fermer(); dessiner();
+  },
   mdp: async () => { await S.deverrouiller($('#b-mdp').value); ACTIONS.continuer(); },
   cle: async () => { await S.connecter({ owner: $('#b-own').value.trim(), repo: $('#b-repo').value.trim() }, $('#b-cle').value.trim(), $('#b-mdp').value); toast('Appareil relié'); ACTIONS.continuer(); dessiner(); },
 };
@@ -154,12 +168,14 @@ function enregistrerFiche(form) {
   if (ok && (o.kg == null || o.w == null)) return err('Une fiche vérifiée doit avoir au moins le poids et la puissance.');
   if (v('lien') && !/^https?:\/\//i.test(v('lien'))) return err('Le lien doit commencer par https://');
   const j = new Date(), maj = `${j.getFullYear()}-${String(j.getMonth() + 1).padStart(2, '0')}-${String(j.getDate()).padStart(2, '0')}`;
-  try { S.enregistrer(id, { id, marque: v('marque'), modele: v('modele'), type: v('type'), ...o, ip: v('ip') || null, src: v('src'), dim: v('dim'), modes, notes: v('notes'), lien: v('lien'), statut: ok ? 'verifie' : 'a_verifier', maj }).then(() => toast(S.nbAttente() ? 'Enregistré ici, en attente d’envoi' : S.depot() ? 'Enregistré et synchronisé' : 'Enregistré')); } catch (x) { return err(x.message); }
+  try { S.enregistrer(id, { ...(fiche(id)?.photo && { photo: fiche(id).photo, credit: fiche(id).credit }), id, marque: v('marque'), modele: v('modele'), type: v('type'), ...o, ip: v('ip') || null, src: v('src'), dim: v('dim'), modes, notes: v('notes'), lien: v('lien'), statut: ok ? 'verifie' : 'a_verifier', maj }).then(() => toast(S.nbAttente() ? 'Enregistré ici, en attente d’envoi' : S.depot() ? 'Enregistré et synchronisé' : 'Enregistré')); } catch (x) { return err(x.message); }
   // Le formulaire quitte l'historique : « Retour » ne doit pas y ramener.
   if (id0 && pile.at(-2) === '#fiche/' + id) return history.back();
   pile.pop(); location.replace('#fiche/' + id);
 }
 
+// Photo introuvable sur le site : on essaie le dépôt une fois, puis on retire l'emplacement plutôt que d'afficher une image cassée.
+document.addEventListener('error', ev => { const i = ev.target; if (i.tagName !== 'IMG' || !i.closest('.photo')) return; const p = i.getAttribute('src'), r = /^photos\//.test(p) && S.photoSecours(p); if (r) i.src = r; else i.closest('.photo').hidden = true; }, true);
 document.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (b) ACTIONS[b.dataset.a]?.(b); });
 const menu = o => { $('#nav').hidden = !o; $('#menu').setAttribute('aria-expanded', o); };
 document.addEventListener('click', ev => menu(!!ev.target.closest('#menu') && $('#nav').hidden));
@@ -192,7 +208,7 @@ document.addEventListener('submit', async ev => {
   try { await OK[f.dataset.ok](); } catch (x) { err.textContent = x.status || x.message === 'Mot de passe incorrect.' ? x.message : 'Connexion à GitHub impossible. Vérifie le réseau et réessaie.'; }
   b.disabled = false;
 });
-$('#boite').addEventListener('close', () => $('#boite').innerHTML = ''); // ne garde ni clé ni mot de passe dans la page
+$('#boite').addEventListener('close', () => { if (!$('#boite').open) $('#boite').innerHTML = ''; }); // ne garde ni clé ni mot de passe dans la page
 $('#boite').addEventListener('click', ev => { if (ev.target.id === 'boite') fermer(); });
 
 // Au retour en arrière, on retrouve sa place dans la liste ; ailleurs, on repart du haut.

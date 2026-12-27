@@ -37,8 +37,8 @@ const valider = o => { if (!o || !Array.isArray(o.fiches)) throw new Error('Le f
 const b64 = o => { const b = new TextEncoder().encode(o); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); };
 const deb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
 
-async function api(methode, corps, cle = jeton, d = depot()) {
-  const url = `https://api.github.com/repos/${encodeURIComponent(d.owner)}/${encodeURIComponent(d.repo)}/contents/${FICHIER}`;
+async function api(methode, corps, cle = jeton, d = depot(), fichier = FICHIER) {
+  const url = `https://api.github.com/repos/${encodeURIComponent(d.owner)}/${encodeURIComponent(d.repo)}/contents/${fichier}`;
   const headers = { Accept: 'application/vnd.github+json' };
   if (cle) headers.Authorization = 'Bearer ' + cle;
   const r = await fetch(url, { method: methode, headers, cache: 'no-store', body: corps && JSON.stringify(corps) });
@@ -77,6 +77,21 @@ export async function synchroniser() {
   if (attente.length && jeton && !etat.erreur) return synchroniser(); // saisi pendant une lecture
 }
 
+// ---------- Photos : un fichier par projecteur, photos/<fiche>.jpg ----------
+const cheminPhoto = id => `photos/${id}.jpg`;
+const imageEnAttente = id => attente.find(o => o.id === id)?.image;
+// Une photo pas encore envoyée s'affiche depuis cet appareil.
+export function photo(f) { const i = imageEnAttente(f.id); return i ? 'data:image/jpeg;base64,' + i : /^photos\/[a-z0-9-]+\.jpg(\?v=\d+)?$/.test(f.photo || '') ? f.photo : ''; }
+// Juste après l'envoi, le site n'a pas encore la photo : on la lit dans le dépôt.
+export function photoSecours(chemin) { const d = depot(); return d ? `https://raw.githubusercontent.com/${encodeURIComponent(d.owner)}/${encodeURIComponent(d.repo)}/HEAD/${chemin}` : ''; }
+// image : texte base64 pour ajouter ou remplacer, null pour retirer.
+async function envoyerImage({ id, image }) {
+  const appel = (m, corps) => api(m, corps, jeton, depot(), cheminPhoto(id));
+  const sha = await appel('GET').then(r => r.sha, e => { if (e.status === 404) return undefined; throw e; });
+  if (image) await appel('PUT', { message: `Photo : ${id}`, content: image, sha });
+  else if (sha) await appel('DELETE', { message: `Photo retirée : ${id}`, sha });
+}
+
 async function envoyer() {
   for (let essai = 0; ; essai++) {
     const lot = [...attente];
@@ -84,6 +99,7 @@ async function envoyer() {
     const fiches = appliquer(valider(JSON.parse(deb64(r.content))), lot);
     const nom = o => o.fiche ? `${o.fiche.marque} ${o.fiche.modele}` : `suppression ${o.id}`;
     try {
+      for (const o of lot) if (o.image !== undefined) await envoyerImage(o);
       await api('PUT', { message: 'Catalogue : ' + lot.map(nom).join(', ').slice(0, 180), content: b64(JSON.stringify({ version: 2, fiches }, null, 0).replace(/\},\{"id"/g, '},\n{"id"')), sha: r.sha });
     } catch (e) {
       if ((e.status === 409 || e.status === 422) && essai < 4) { await new Promise(t => setTimeout(t, 400 * (essai + 1))); continue; }
@@ -95,9 +111,10 @@ async function envoyer() {
   }
 }
 
-export function enregistrer(id, fiche) {
-  attente = attente.filter(o => o.id !== id).concat({ id, fiche });
-  if (!ecrire('attente', attente)) throw new Error('Le navigateur refuse d’enregistrer (stockage plein ou navigation privée).');
+export function enregistrer(id, fiche, image = imageEnAttente(id)) {
+  const avant = attente;
+  attente = attente.filter(o => o.id !== id).concat({ id, fiche, image });
+  if (!ecrire('attente', attente) && (attente = avant)) throw new Error('Le navigateur refuse d’enregistrer (stockage plein ou navigation privée).');
   recalculer();
   return synchroniser();
 }

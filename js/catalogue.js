@@ -1,13 +1,13 @@
 // Accueil, marques, listes, fiches et favoris : le cœur de l'appli.
 import * as S from './sync.js';
-import { e, nb, s, chercher, nomF, dateFr, TYPES, typesPresents, val, statut, ICONES, listeFavoris, coeur, estFavori } from './commun.js';
+import { e, nb, s, chercher, nomF, dateFr, TYPES, typesPresents, val, statut, ICONES, listeFavoris, coeur, estFavori, vignette } from './commun.js';
 const vide = f => ['w', 'kg', 'zmin', 'zmax', 'lm'].every(k => f[k] == null);
 
 const marques = () => [...new Set(S.etat.fiches.map(f => f.marque))];
 const op = (l, v) => l.map(t => `<option ${t === v ? 'selected' : ''}>${e(t)}</option>`).join('');
 const lienMarque = m => '#marque/' + encodeURIComponent(m);
 
-export const carte = f => `<article class="carte proj"><div class="tete"><span class="marque">${e(f.marque)}</span>${coeur(f)}</div>
+export const carte = f => `<article class="carte proj"><div class="tete"><span class="marque">${e(f.marque)}</span>${coeur(f)}</div>${vignette(f)}
   <h3><a class="etire" href="#fiche/${e(f.id)}">${e(f.modele)}</a></h3><p class="petit doux">${e(f.type)}</p>
   <dl class="specs"><div><dt>Puissance</dt><dd>${val.w(f)}</dd></div><div><dt>Poids</dt><dd>${val.kg(f)}</dd></div><div><dt>Zoom</dt><dd>${val.zoom(f)}</dd></div><div><dt>Flux</dt><dd>${val.lm(f)}</dd></div></dl>
   <div class="pied">${statut(f)}<a class="dessus petit" href="#comparelab/${e(f.id)}">Comparer</a></div></article>`;
@@ -67,6 +67,7 @@ export function vFiche(f) {
   const t = (titre, l) => `<section class="carte"><h2>${titre}</h2><table>${l.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v || '?'}</td></tr>`).join('')}</table></section>`;
   return `<p class="fil"><a href="#catalogue">Catalogue</a> / <a href="${lienMarque(f.marque)}">${e(f.marque)}</a> / ${e(f.modele)}</p>
   <div class="barre entre haut"><div><span class="marque">${e(f.marque)}</span><h1>${e(f.modele)}</h1><span class="doux">${e(f.type)}</span> ${statut(f)}</div><button class="grand-coeur" data-a="favori" data-f="${id}" aria-pressed="${estFavori(f.id)}">${ICONES.coeur}<span>${estFavori(f.id) ? 'Dans mes favoris' : 'Ajouter aux favoris'}</span></button></div>
+  ${S.photo(f) ? `<figure class="photo"><img src="${e(S.photo(f))}" alt="${e(f.marque)} ${e(f.modele)}">${f.credit ? `<figcaption>Photo : ${e(f.credit)}</figcaption>` : ''}</figure>` : `<button class="photo-vide" data-a="photo" data-f="${id}">Ajouter une photo</button>`}
   <div class="chiffres"><div><strong>${val.w(f)}</strong><span>Puissance</span></div><div><strong>${val.kg(f)}</strong><span>Poids</span></div><div><strong>${val.zoom(f)}</strong><span>Zoom</span></div><div><strong>${val.lm(f)}</strong><span>Flux</span></div></div>
   <nav class="labs" aria-label="Utiliser ce projecteur"><a href="#comparelab/${id}">${ICONES.comparelab}Comparer<small>CompareLab</small></a><a href="#equalab/${id}">${ICONES.equalab}Équivalents<small>EquaLab</small></a><a href="#beamlab/${id}">${ICONES.beamlab}Faisceau<small>BeamLab</small></a><button data-a="accrocher" data-f="${id}" data-v="hanglab">${ICONES.hanglab}Accrocher<small>HangLab</small></button><button data-a="accrocher" data-f="${id}" data-v="dmxcount">${ICONES.dmxcount}Patcher<small>DMX Count</small></button></nav>
   ${f.statut === 'verifie' ? '' : `<div class="alerte"><p>${vide(f) ? 'Fiche sans données : aucune documentation trouvée pour ce modèle.' : `Fiche pas encore vérifiée : ${/open-fixture-library/.test(f.lien) ? 'ces valeurs viennent d’une base communautaire' : f.lien ? 'la documentation trouvée est incomplète, ou ne vient pas du constructeur' : 'ces valeurs ont été saisies sans source'}. Contrôle la documentation avant de t’y fier.`}</p></div>`}
@@ -75,7 +76,7 @@ export function vFiche(f) {
   ${t('DMX', [['Modes', val.modes(f)]])}
   <section class="carte"><h2>Ressources et notes</h2><p>${lienSur(f.lien, 'Documentation') || 'Pas de documentation enregistrée.'}</p>${f.notes ? `<p>${e(f.notes)}</p>` : ''}<p class="petit doux">${f.maj ? 'Mise à jour le ' + dateFr(f.maj) : ''}</p></section></div>
   ${proches.length ? `<div class="barre entre"><h2>Chez ${e(f.marque)}, même type</h2><a href="${lienMarque(f.marque)}">Toute la marque</a></div><div class="puces">${proches.map(x => `<a class="btn" href="#fiche/${e(x.id)}">${e(x.modele)}</a>`).join('')}</div>` : ''}
-  <div class="barre admin"><button class="nu" data-a="fiche-modif" data-f="${id}">Modifier la fiche</button></div>`;
+  <div class="barre admin"><button class="nu" data-a="fiche-modif" data-f="${id}">Modifier la fiche</button>${S.photo(f) ? `<button class="nu" data-a="photo" data-f="${id}">Changer la photo</button><button class="nu" data-a="photo-suppr" data-f="${id}">Retirer la photo</button>` : ''}</div>`;
 }
 
 export function vFavoris() {

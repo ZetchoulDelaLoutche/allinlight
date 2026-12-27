@@ -7,6 +7,17 @@ export const nb = (v, d = 0) => v == null ? '?' : Number(v).toLocaleString('fr-F
 export const lireNb = v => { const n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) && n >= 0 ? n : null; };
 export const s = n => n > 1 ? 's' : '';
 export const slug = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Réduit la photo avant l'envoi. La redessiner efface aussi la position GPS et les autres informations du téléphone.
+export async function reduirePhoto(fichier, max = 1000) {
+  const url = URL.createObjectURL(fichier), i = new Image();
+  try {
+    i.src = url; await i.decode();
+    const r = Math.min(1, max / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(i.naturalWidth * r)); c.height = Math.max(1, Math.round(i.naturalHeight * r));
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', .8).split(',')[1];
+  } catch { throw new Error('Cette image est illisible. Essaie avec une photo JPEG ou PNG.'); } finally { URL.revokeObjectURL(url); }
+}
 export const chercher = (f, q) => { const t = slug(`${f.marque} ${f.modele} ${f.type}`), c = t.replace(/-/g, ''); return q.trim().split(/\s+/).map(slug).filter(Boolean).every(m => t.includes(m) || c.includes(m.replace(/-/g, ''))); };
 export const nomF = f => f ? `${f.marque} ${f.modele}` : 'Fiche introuvable';
 export const dateFr = d => /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(d + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -21,6 +32,7 @@ export const val = {
   lm: f => f.lm == null ? '?' : nb(f.lm) + ' lm',
   modes: f => f.modes.length ? f.modes.map(m => `${e(m.nom)} : ${m.ch} ${m.ch > 1 ? 'canaux' : 'canal'}`).join('<br>') : '?',
 };
+export const vignette = f => { const p = S.photo(f); return p ? `<div class="photo vignette"><img src="${e(p)}" alt="" loading="lazy"></div>` : ''; };
 export const statut = f => f.statut === 'verifie' ? '<span class="badge v">Vérifiée</span>' : '<span class="badge av">À vérifier</span>';
 
 const trait = d => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
