@@ -2,7 +2,8 @@
 import * as S from './sync.js';
 import * as K from './catalogue.js';
 import * as O from './outils.js';
-import { $, e, nb, s, slug, lireNb, nomF, fiche, toast, boite, fermer, confirmer, choisirProjecteur, choixSaisi, choisi, basculerFavori, listeFavoris, pont, dmx, sauverListes, ajouter, reduirePhoto } from './commun.js';
+import { adresseDepuisDip, dipDepuisAdresse } from './calculs.js';
+import { $, e, nb, s, slug, lireNb, nomF, fiche, toast, boite, fermer, confirmer, choisirProjecteur, choixSaisi, choisi, basculerFavori, listeFavoris, pont, dmx, dip, sauverListes, ajouter, reduirePhoto } from './commun.js';
 
 const aller = h => { location.hash === h ? dessiner() : location.hash = h; };
 const route = () => location.hash.slice(1).split('/').map(x => { try { return decodeURIComponent(x); } catch { return x; } });
@@ -20,9 +21,9 @@ const RIEN = '<h1>Introuvable</h1><div class="vide"><p>Cette page ou cette fiche
 const PAGES = {
   '': K.vAccueil, accueil: K.vAccueil, catalogue: K.vMarques, projecteurs: () => K.vListe(), marque: m => S.etat.fiches.some(f => f.marque === m) ? K.vListe(m) : RIEN,
   fiche: id => fiche(id) ? K.vFiche(fiche(id)) : RIEN, favoris: K.vFavoris, modif: id => fiche(id) ? K.vForm(fiche(id)) : RIEN, nouvelle: () => K.vForm({ id: '', type: 'Spot', modes: [] }),
-  tools: O.vTools, comparelab: O.vCompare, equalab: O.vEqua, beamlab: O.vBeam, hanglab: O.vHang, dmxcount: O.vDmx, reglages: vReglages,
+  tools: O.vTools, comparelab: O.vCompare, equalab: O.vEqua, beamlab: O.vBeam, hanglab: O.vHang, dmxcount: O.vDmx, dipswitch: O.vDip, reglages: vReglages,
 };
-const RUBRIQUE = { '': 'accueil', projecteurs: 'catalogue', marque: 'catalogue', fiche: 'catalogue', modif: 'catalogue', nouvelle: 'catalogue', comparelab: 'tools', equalab: 'tools', beamlab: 'tools', hanglab: 'tools', dmxcount: 'tools' };
+const RUBRIQUE = { '': 'accueil', projecteurs: 'catalogue', marque: 'catalogue', fiche: 'catalogue', modif: 'catalogue', nouvelle: 'catalogue', comparelab: 'tools', equalab: 'tools', beamlab: 'tools', hanglab: 'tools', dmxcount: 'tools', dipswitch: 'tools' };
 function dessiner() {
   const [v, a, b, c] = route(), actif = document.activeElement?.id, vue = $('#vue');
   vue.innerHTML = Object.hasOwn(PAGES, v) ? PAGES[v](a, b, c) : RIEN;
@@ -66,6 +67,11 @@ function enregistrerPhoto(id, image, credit) {
 }
 const demanderPhoto = f => demander(`Photo : ${e(nomF(f))}`, `<label class="large">Image<input id="b-photo" type="file" accept="image/*" required></label><label class="large">Crédit, facultatif<input id="b-credit" maxlength="80" placeholder="Nom de l’auteur ou de la marque"></label><p class="large petit doux" style="margin:0">Le site est public : choisis une photo que tu as prise, ou que tu as le droit de publier.</p><input type="hidden" id="b-fiche" value="${e(f.id)}">`, 'photo', 'Enregistrer');
 
+// Une adresse venue d'un lien (DMX Count) laisse la place à celle qu'on règle ensuite à la main.
+function reglerDip(a) {
+  dip.adresse = a; sauverListes();
+  if (route()[1]) { history.replaceState(null, '', '#dipswitch'); pile[pile.length - 1] = page = '#dipswitch'; }
+}
 // ---------- Actions ----------
 const ici = () => route()[0] === 'dmxcount' ? dmx : pont; // la liste de l'outil ouvert
 const cmp = (i, id) => { const p = route().slice(1); p[i] = id; aller('#comparelab/' + [p[0] || '', p[1] || ''].join('/').replace(/\/$/, '')); };
@@ -93,6 +99,12 @@ const ACTIONS = {
   // À zéro, la ligne reste avec son mode : seule la corbeille la retire.
   q: b => { const l = ici().lignes[b.dataset.i]; l.q = Math.max(0, Math.min(999, l.q + +b.dataset.d)); sauverListes(); dessiner(); },
   'ligne-suppr': b => { const [l] = ici().lignes.splice(b.dataset.i, 1); sauverListes(); dessiner(); toast(`${fiche(l.fid).modele} retiré de la liste`); },
+  'dip-b': b => { const d = dipDepuisAdresse(dip.adresse, dip.decale) || Array(9).fill(false); d[b.dataset.i] = !d[b.dataset.i]; reglerDip(adresseDepuisDip(d, dip.decale)); dessiner(); },
+  'dip-pas': b => { reglerDip(Math.max(1, Math.min(512, dip.adresse + +b.dataset.d))); dessiner(); },
+  'dip-fiche': () => choisirProjecteur('Canaux d’un projecteur', id => {
+    const f = fiche(id); if (!f.modes.length) return toast('Modes DMX inconnus sur cette fiche : saisis le nombre de canaux.');
+    fermer(); dip.fid = id; dip.ch = f.modes.length === 1 ? f.modes[0].ch : null; sauverListes(); dessiner();
+  }),
   csv: () => { const q = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }; telecharger('patch.csv', '\ufeff' + [['N°', 'Projecteur', 'Mode', 'Canaux', 'Univers', 'Adresse'], ...O.calculDmx().machines.map(m => [m.n, nomF(m.f), m.mode.nom, m.mode.ch, m.univers, m.adresse])].map(r => r.map(q).join(';')).join('\r\n'), 'text/csv'); },
   vue: b => { K.filtre.vue = b.dataset.k; S.ecrire('vue', b.dataset.k); dessiner(); },
   tri: b => { const f = K.filtre, k = b.dataset.k; f.tri === k ? f.sens > 0 ? f.sens = -1 : (f.tri = '', f.sens = 1) : (f.tri = k, f.sens = 1); majListe(); },
@@ -120,10 +132,15 @@ const OK = {
   mdp: async () => { await S.deverrouiller($('#b-mdp').value); ACTIONS.continuer(); },
   cle: async () => { await S.connecter({ owner: $('#b-own').value.trim(), repo: $('#b-repo').value.trim() }, $('#b-cle').value.trim(), $('#b-mdp').value); toast('Appareil relié'); ACTIONS.continuer(); dessiner(); },
 };
+const adresseSaisie = t => /^\s*\d+\s*$/.test(t.value) && +t.value >= 1 && +t.value <= 512 ? +t.value : null;
 const BORNES = { cos: [.3, 1], marge: [10, 100], calibre: [1, 400], univers: [1, 9999], depart: [1, 512], kgAccroche: [0, 100], kgPont: [0, 20000] };
 const CHANGE = {
   pont: t => { const k = t.dataset.k, n = lireNb(t.value), [a, b] = BORNES[k]; if (n == null || n < a || n > b) toast(`Entre ${nb(a, 1)} et ${nb(b)}`); else ici()[k] = k === 'univers' || k === 'depart' ? Math.round(n) : n; },
   q: t => { const n = lireNb(t.value); if (n != null) ici().lignes[t.dataset.i].q = Math.min(999, Math.round(n)); },
+  dip: t => { if (!adresseSaisie(t)) toast('Entre une adresse de 1 à 512'); },
+  'dip-option': t => { dip[t.dataset.k] = t.checked; },
+  'dip-nombre': t => { const k = t.dataset.k, n = lireNb(t.value); if (n >= 1 && n <= 512) dip[k] = Math.round(n); else toast('Entre un nombre de 1 à 512'); },
+  'dip-mode': t => { dip.ch = +t.value || null; },
   mode: t => { Object.assign(dmx.lignes[t.dataset.i], { mode: t.value, ch: null }); },
   ch: t => { const n = lireNb(t.value); if (n > 512) return toast('512 canaux au maximum'); dmx.lignes[t.dataset.i].ch = n ? Math.round(n) : null; },
 };
@@ -149,6 +166,7 @@ function saisirBorne(t) {
   majCurseur(k);
 }
 const DIRECT = {
+  dip: t => { const a = adresseSaisie(t); if (!a) return; reglerDip(a); $('#dip-r').innerHTML = O.resultatDip(); $('#dip-s').innerHTML = O.suiteDip(); },
   eq: t => { const k = t.dataset.k, p = O.eq.plages[k], i = +t.dataset.b, v = +t.value; p[i] = i ? Math.max(v, p[0]) : Math.min(v, p[1]); majCurseur(k); },
   'eq-actif': t => { O.eq.actifs[t.dataset.k] = t.checked; $('#eq-r').innerHTML = O.resultatsEq(); },
   'eq-fav': t => { O.eq.fav = t.checked; $('#eq-r').innerHTML = O.resultatsEq(); },

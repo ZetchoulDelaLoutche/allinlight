@@ -1,14 +1,14 @@
 // Les outils. Chacun part d'une fiche du catalogue et y ramène.
 import * as S from './sync.js';
 import * as C from './calculs.js';
-import { e, nb, s, nomF, val, statut, fiche, estFavori, pont, dmx, ICONES, LABS, coeur } from './commun.js';
+import { e, nb, s, nomF, val, statut, fiche, estFavori, pont, dmx, dip, ICONES, LABS, coeur } from './commun.js';
 
 const entete = (nom, texte) => `<p class="fil"><a href="#tools">Tools</a> / ${nom}</p><h1>${nom}</h1><p class="doux">${texte}</p>`;
 const lien = f => `<a href="#fiche/${e(f.id)}">${e(nomF(f))}</a>`;
 
 export const vTools = () => `<h1>Tools</h1><p class="doux">Chaque outil part d’un projecteur du catalogue. Tu peux aussi les ouvrir directement depuis une fiche.</p>
   <div class="grille portes">${LABS.map(([k, n, t]) => `<a class="carte" href="#${k}">${ICONES[k]}<h2>${n}</h2><span class="doux petit">${t}</span></a>`).join('')}</div>
-  <h2 style="margin-top:32px">Prévus ensuite</h2><p class="doux">Dipswitch, import MVR et ColorLab (correspondance des filtres couleur avec les valeurs RGB d’un projecteur).</p>`;
+  <h2 style="margin-top:32px">Prévus ensuite</h2><p class="doux">Import MVR et ColorLab (correspondance des filtres couleur avec les valeurs RGB d’un projecteur).</p>`;
 
 // Emplacement d'un projecteur dans un outil : vide, ou rempli et remplaçable.
 const place = (f, a, titre) => f ? `<div class="carte place"><div class="tete"><span class="marque">${e(f.marque)}</span>${coeur(f)}</div><h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><p class="petit doux">${e(f.type)} ${statut(f)}</p><button data-a="${a}">Changer</button></div>`
@@ -121,5 +121,35 @@ export function vDmx() {
   return `${entete('DMX Count', 'Compte les canaux d’une liste de projecteurs et propose leurs adresses.')}${composition(dmx, 'Projecteurs à patcher', mode)}
   ${dmx.lignes.length ? `${D.sansMode.length ? `<div class="alerte"><p>Sans mode, donc non comptés : ${D.sansMode.map(m => `${m.l.q} × ${e(nomF(m.f))}`).join(', ')}.</p></div>` : ''}<div class="champs">${champ(dmx, 'univers', 'Premier univers', 'numeric')}${champ(dmx, 'depart', 'Première adresse', 'numeric')}</div>
   <div class="chiffres trois"><div><strong>${nb(D.canaux)}</strong><span>Canaux</span></div><div><strong>${D.univers}</strong><span>Univers</span></div><div><strong>${D.machines.length}</strong><span>Projecteurs patchés</span></div></div>
-  ${D.machines.length ? `<div class="barre"><button data-a="csv">Télécharger le patch (CSV)</button></div><div class="def"><table><tr><th>N°</th><th>Projecteur</th><th>Mode</th><th class="num">Univers.Adresse</th></tr>${D.machines.map(m => `<tr><td>${m.n}</td><td>${e(nomF(m.f))}</td><td>${e(m.mode.nom)} (${m.mode.ch})</td><td class="num"><strong>${m.univers}.${String(m.adresse).padStart(3, '0')}</strong></td></tr>`).join('')}</table></div>` : ''}` : ''}`;
+  ${D.machines.length ? `<div class="barre"><button data-a="csv">Télécharger le patch (CSV)</button></div><div class="def"><table><tr><th>N°</th><th>Projecteur</th><th>Mode</th><th class="num">Univers.Adresse</th></tr>${D.machines.map(m => `<tr><td>${m.n}</td><td>${e(nomF(m.f))}</td><td>${e(m.mode.nom)} (${m.mode.ch})</td><td class="num"><a href="#dipswitch/${m.adresse}" title="Voir les interrupteurs DIP"><strong>${m.univers}.${String(m.adresse).padStart(3, '0')}</strong></a></td></tr>`).join('')}</table></div>` : ''}` : ''}`;
+}
+
+// ---------- DipSwitch ----------
+const allumes = d => d.flatMap((on, i) => on ? i + 1 : []);
+const miniDip = d => `<span class="mini-dip${dip.bas ? ' bas' : ''}" aria-hidden="true">${d.map(on => `<i${on ? ' class="on"' : ''}></i>`).join('')}</span>`;
+export function resultatDip() {
+  const d = C.dipDepuisAdresse(dip.adresse, dip.decale), on = d && allumes(d);
+  const sens = ['ON', 'OFF'], [haut, bas] = dip.bas ? sens.reverse() : sens;
+  return `<div class="dip${dip.bas ? ' bas' : ''}" role="group" aria-label="Interrupteurs DIP"><div class="sens" aria-hidden="true"><span>${haut}</span><span>${bas}</span></div>
+  ${C.DIP.map((p, i) => `<button id="dip-${i}" data-a="dip-b" data-i="${i}" role="switch" aria-checked="${!!d?.[i]}" aria-label="Interrupteur ${i + 1}, valeur ${p}"><b>${i + 1}</b><i></i><small>${p}</small></button>`).join('')}<div class="dix"><b>10</b><i></i><small>–</small></div></div>
+  <p class="dip-texte" role="status">${!d ? 'L’adresse 512 ne peut pas s’écrire avec 9 interrupteurs : le maximum est 511.' : !dip.adresse ? 'Tout est à OFF : ce n’est pas une adresse DMX. La première est 1.' : on.length ? `Sur ON : <strong>${on.join(', ')}</strong>${on.length < 9 ? '. Les autres sur OFF.' : '.'}` : 'Tous les interrupteurs sur <strong>OFF</strong>.'}</p>`;
+}
+export function suiteDip() {
+  if (dip.n < 2) return '';
+  if (!dip.ch) return '<p class="doux">Indique le nombre de canaux par appareil.</p>';
+  if (!dip.adresse) return '<p class="doux">Choisis d’abord l’adresse du premier appareil.</p>';
+  const { adresses, reste } = C.suiteAdresses(dip.adresse, dip.n, dip.ch);
+  return `${reste ? `<div class="alerte"><p><strong>${reste} appareil${s(reste)}</strong> ne tien${reste > 1 ? 'nent' : 't'} plus dans cet univers : continue sur le suivant, à partir de l’adresse 1.</p></div>` : ''}${adresses.length ? `<div class="def"><table><thead><tr><th>N°</th><th>Adresse</th><th>DIP 1 à 9</th><th>Sur ON</th></tr></thead><tbody>${adresses.map((a, i) => { const d = C.dipDepuisAdresse(a, dip.decale); return `<tr><td>${i + 1}</td><td><strong>${a}</strong></td><td>${d ? miniDip(d) : '–'}</td><td>${d ? allumes(d).join(', ') || 'aucun' : 'impossible'}</td></tr>`; }).join('')}</tbody></table></div>` : ''}`;
+}
+export function vDip(adresse) {
+  if (/^\d+$/.test(adresse) && +adresse >= 1 && +adresse <= 512) dip.adresse = +adresse;
+  const f = fiche(dip.fid), coche = (k, t) => `<label class="case"><input type="checkbox" id="dip-${k}" data-c="dip-option" data-k="${k}" ${dip[k] ? 'checked' : ''}>${t}</label>`;
+  const nombre = (k, l) => `<label>${l}<input id="dip-${k}" data-c="dip-nombre" data-k="${k}" inputmode="numeric" autocomplete="off" value="${e(dip[k])}"></label>`;
+  return `${entete('DipSwitch', 'Tape l’adresse pour voir les interrupteurs, ou touche les interrupteurs pour lire l’adresse.')}
+  <section class="carte dip-carte"><div class="dip-adresse"><label for="dip-a">Adresse DMX</label><div class="qte"><button data-a="dip-pas" data-d="-1" id="dip-moins" aria-label="Adresse précédente">−</button><input id="dip-a" data-c="dip" inputmode="numeric" autocomplete="off" value="${dip.adresse}"><button data-a="dip-pas" data-d="1" id="dip-plus" aria-label="Adresse suivante">+</button></div></div>
+  <div id="dip-r">${resultatDip()}</div>
+  <div class="cases">${coche('bas', 'ON est en bas sur mon appareil')}${coche('decale', 'Adresse 1 = tout à OFF')}</div></section>
+  <section class="carte"><h2>Plusieurs appareils à la suite</h2><div class="champs">${nombre('n', 'Nombre d’appareils')}${nombre('ch', 'Canaux par appareil')}${f ? `<label>Mode DMX : ${e(nomF(f))}<select id="dip-mode" data-c="dip-mode"><option value="">Mode à choisir</option>${f.modes.map(m => `<option value="${m.ch}" ${m.ch === dip.ch ? 'selected' : ''}>${e(m.nom)} (${m.ch})</option>`).join('')}</select></label>` : ''}</div>
+  <div class="barre"><button data-a="dip-fiche">${f ? 'Changer de projecteur' : 'Prendre les canaux d’un projecteur'}</button></div><div id="dip-s">${suiteDip()}</div></section>
+  <details class="petit doux"><summary>À vérifier sur l’appareil</summary><p>Chaque interrupteur sur ON ajoute sa valeur : 1, 2, 4, 8, 16, 32, 64, 128, 256. Le 10 ne compte pas dans l’adresse. Selon l’appareil, il choisit le mode DMX ou une autre fonction : regarde sa notice.</p><p>Quelques appareils comptent à partir de zéro. Si le tien répond avec un canal de décalage, coche « Adresse 1 = tout à OFF ».</p></details>`;
 }

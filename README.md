@@ -5,7 +5,7 @@ Catalogue de projecteurs et outils techniques pour le spectacle. Le catalogue et
 - **Catalogue** : par marque ou en liste, avec recherche, filtres et tri
 - **Fiche projecteur** : caractéristiques, cœur pour les favoris, accès direct à chaque outil
 - **Favoris** : tes projecteurs habituels, aussi proposés en premier dans les outils
-- **Tools** : CompareLab, EquaLab, BeamLab, HangLab et DMX Count (chacun a sa propre liste de projecteurs)
+- **Tools** : CompareLab, EquaLab, BeamLab, HangLab et DMX Count (chacun a sa propre liste de projecteurs), DipSwitch (interrupteurs DIP et adresse DMX)
 
 Les favoris et les listes des outils restent dans le navigateur de chaque appareil. Seul le catalogue est partagé.
 

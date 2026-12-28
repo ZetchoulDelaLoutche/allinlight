@@ -111,3 +111,17 @@ export const diametre = (distance, angle) => 2 * distance * Math.tan(angle * Mat
 // Éclairement moyen si tout le flux tombait uniformément dans le disque : un ordre de grandeur.
 export const luxMoyen = (lm, distance, angle) => lm / (Math.PI * (diametre(distance, angle) / 2) ** 2);
 export const candelaMoyen = (lm, angle) => lm / (2 * Math.PI * (1 - Math.cos(angle * Math.PI / 360)));
+
+// Interrupteurs DIP : le n° 1 vaut 1, le n° 2 vaut 2, le n° 3 vaut 4… le n° 9 vaut 256. L'adresse est la somme de ceux sur ON.
+// « decale » : certains appareils comptent à partir de zéro, l'adresse 1 s'y écrit tout à OFF.
+export const DIP = [1, 2, 4, 8, 16, 32, 64, 128, 256];
+export function dipDepuisAdresse(adresse, decale = false) {
+  const v = adresse - (decale ? 1 : 0);
+  return Number.isInteger(v) && v >= 0 && v <= 511 ? DIP.map(p => (v & p) > 0) : null;
+}
+export const adresseDepuisDip = (dip, decale = false) => dip.reduce((a, on, i) => a + (on ? DIP[i] : 0), decale ? 1 : 0);
+// Adresses d'appareils identiques à la suite, dans un seul univers. « reste » : ceux qui n'y tiennent plus.
+export function suiteAdresses(depart, nombre, canaux) {
+  const tiennent = Math.max(0, Math.min(nombre, Math.floor((513 - depart) / canaux)));
+  return { adresses: Array.from({ length: tiennent }, (_, i) => depart + i * canaux), reste: nombre - tiennent };
+}

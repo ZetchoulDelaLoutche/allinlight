@@ -47,6 +47,7 @@ export const ICONES = {
   beamlab: trait('<path d="M3 10h4v4H3zM7 11l13-6M7 13l13 6"/><ellipse cx="20" cy="12" rx="1.5" ry="7"/>'),
   corbeille: trait('<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5"/>'),
   hanglab: trait('<path d="M3 5h18M3 9h18M3 9l4-4 4 4 4-4 4 4M8 9v4M16 9v4"/><path d="M5.5 18a2.5 2.5 0 0 1 5 0zM13.500 18a2.5 2.5 0 0 1 5 0z"/>'),
+  dipswitch: trait('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 9v6M12 9v6M16.5 9v6"/><path d="M7.5 9v1.5M12 13.5V15M16.5 9v1.5" stroke-width="4"/>'),
   dmxcount: trait('<circle cx="12" cy="12" r="8"/><path d="M8.5 13h.01M10 9.5h.01M14 9.5h.01M15.5 13h.01M12 15.5h.01" stroke-width="2.6"/>'),
 };
 export const LABS = [
@@ -55,6 +56,7 @@ export const LABS = [
   ['beamlab', 'BeamLab', 'Diamètre du faisceau et éclairement selon la distance et le zoom.'],
   ['hanglab', 'HangLab', 'Poids, puissance, courant et circuits d’un pont complet.'],
   ['dmxcount', 'DMX Count', 'Canaux, univers et adresses d’une liste de projecteurs.'],
+  ['dipswitch', 'DipSwitch', 'Position des interrupteurs DIP pour une adresse DMX, et l’inverse.'],
 ];
 
 // ---------- Favoris (sur cet appareil) ----------
@@ -72,7 +74,9 @@ export const coeur = f => `<button class="btn-coeur" data-a="favori" data-f="${e
 export const pont = Object.assign({ lignes: [], kgAccroche: 1, kgPont: 0, cos: .95, marge: 80, calibre: 16 }, S.lire('pont', {}));
 // Première ouverture depuis la séparation : DMX Count repart de l'ancien pont commun, pour ne rien perdre.
 export const dmx = Object.assign({ lignes: structuredClone(pont.lignes), univers: pont.univers || 1, depart: pont.depart || 1 }, S.lire('dmx', {}));
-export const sauverListes = () => S.ecrire('pont', pont) && S.ecrire('dmx', dmx) || toast('Ce navigateur refuse d’enregistrer tes listes.');
+// DipSwitch : la dernière adresse et les habitudes de l'appareil (sens du ON, adresse décalée).
+export const dip = Object.assign({ adresse: 1, bas: false, decale: false, n: 1, ch: null, fid: null }, S.lire('dip', {}));
+export const sauverListes = () => S.ecrire('pont', pont) && S.ecrire('dmx', dmx) && S.ecrire('dip', dip) || toast('Ce navigateur refuse d’enregistrer tes listes.');
 export function ajouter(liste, id, q = 1) {
   const f = fiche(id), l = liste.lignes.find(x => x.fid === id);
   if (l) l.q = Math.min(999, l.q + q); else liste.lignes.push({ fid: id, q, mode: f.modes.length === 1 ? f.modes[0].nom : '', ch: null });
