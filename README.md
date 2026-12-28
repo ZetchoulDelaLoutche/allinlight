@@ -5,7 +5,7 @@ Catalogue de projecteurs et outils techniques pour le spectacle. Le catalogue et
 - **Catalogue** : par marque ou en liste, avec recherche, filtres et tri
 - **Fiche projecteur** : caractéristiques, cœur pour les favoris, accès direct à chaque outil
 - **Favoris** : tes projecteurs habituels, aussi proposés en premier dans les outils
-- **Tools** : CompareLab, EquaLab, BeamLab, HangLab et DMX Count (chacun a sa propre liste de projecteurs), DipSwitch (interrupteurs DIP et adresse DMX)
+- **Tools** : CompareLab, EquaLab, BeamLab, HangLab et DMX Count (chacun a sa propre liste de projecteurs), DipSwitch (interrupteurs DIP et adresse DMX), ColorLab (filtres couleur et réglages d’un projecteur)
 
 Les favoris et les listes des outils restent dans le navigateur de chaque appareil. Seul le catalogue est partagé.
 
@@ -32,6 +32,7 @@ Double-clique sur `AllinLight.html` : toute l'appli est dans ce seul fichier, sa
 - `photos/` : une photo par projecteur, ajoutée depuis sa fiche
 - `js/catalogue.js` : accueil, marques, listes, fiches, favoris
 - `js/outils.js` : les outils
+- `js/couleur.js` : ColorLab ; `js/filtres.js` : les filtres LEE et Rosco
 - `js/calculs.js` : tous les calculs
 - `js/commun.js` : favoris, listes des outils, choix d'un projecteur, icônes
 - `js/sync.js` : lecture et écriture sur GitHub

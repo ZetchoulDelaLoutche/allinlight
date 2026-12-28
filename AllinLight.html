@@ -76,7 +76,7 @@ footer{max-width:1120px;margin:auto;padding:24px 16px;color:var(--doux);font-siz
 .filtres{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0 4px}.filtres input[type=search]{grid-column:1/-1}
 .bascule{display:inline-flex;border:1px solid var(--trait);border-radius:var(--r2);overflow:hidden}.bascule>*{flex:1;border:0;border-radius:0;background:none;color:var(--doux);padding:4px 12px;min-height:calc(var(--ctl) - 2px);text-align:center;text-decoration:none;font-size:.9rem;font-weight:500;white-space:nowrap}.bascule [aria-pressed=true],.bascule [aria-current]{background:var(--haut);color:var(--cyan)}.bascule svg{display:block;margin:auto}nav.bascule{margin:4px 0 16px}
 .tab td{vertical-align:middle}.tab td:first-child{width:44px;padding:0 4px 0 0}.tab a{text-decoration:none}.tab strong{color:var(--txt)}.tab a:hover strong{color:var(--cyan)}.tri{min-height:36px;padding:0;background:none;border:0;color:inherit;font-size:.875rem}.num{white-space:nowrap}
-.labs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 20px}.labs>*{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--trait);border-radius:var(--r);background:var(--carte);color:var(--txt);text-decoration:none;font-size:.93rem;font-weight:500;text-align:center}.labs svg{color:var(--cyan)}.labs small{color:var(--doux);font-weight:400}.labs>:hover{border-color:#4a515d;background:var(--haut)}
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 20px}.labs>*{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--trait);border-radius:var(--r);background:var(--carte);color:var(--txt);text-decoration:none;font-size:.93rem;font-weight:500;text-align:center}.labs svg{color:var(--cyan)}.labs small{color:var(--doux);font-weight:400}.labs>:hover{border-color:#4a515d;background:var(--haut)}
 .puces{display:flex;flex-wrap:wrap;gap:8px}.admin{margin-top:32px}.admin .nu{color:var(--doux);padding-left:0}
 /* ---------- Outils ---------- */
 .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:16px 0}.places>*{max-width:540px}.place{margin:0}.place h2 a{color:var(--txt);text-decoration:none}.libre{min-height:120px;border-style:dashed;background:none;color:var(--cyan)}
@@ -134,6 +134,13 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
 .mini-dip{display:inline-flex;gap:2px;vertical-align:middle}.mini-dip i{width:9px;height:20px;border:1px solid #4a515d;border-radius:2px;background:linear-gradient(#7b828d,#7b828d) center calc(100% - 1px)/5px 8px no-repeat}.mini-dip .on{border-color:var(--cyan);background:linear-gradient(var(--cyan),var(--cyan)) center 1px/5px 8px no-repeat}
 .mini-dip.bas i{background-position:center 1px}.mini-dip.bas .on{background-position:center calc(100% - 1px)}
 @media print{.mini-dip i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* ---------- ColorLab ---------- */
+.sens-coul{display:flex;max-width:460px;margin:4px 0 14px}.pastille{display:inline-block;flex:none;width:34px;height:34px;border-radius:var(--r2);border:1px solid #fff3}.pastille.grande{width:52px;height:52px}.couleur .ref>div{line-height:1.35}
+.couleur .reglages{display:grid;gap:6px;margin-bottom:8px}.couleur .reglages label{grid-template-columns:92px 1fr}.couleur .reglages select{margin:0}.couleur h2{margin-top:4px}#coul-r>h2:not(:first-child){margin:20px 0 4px}
+.choix.filtres-l button{justify-content:flex-start;gap:12px}.filtres-l button>:last-child{margin-left:auto;white-space:nowrap}.filtres-l p{margin:4px 0}
+.niveaux>div{display:grid;grid-template-columns:92px 1fr 52px 40px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--trait);font-variant-numeric:tabular-nums}.niveaux strong,.dmx{text-align:right}.dmx{color:var(--doux)}
+.jauge{height:10px;border-radius:5px;background:var(--haut);overflow:hidden}.jauge i{display:block;height:100%;border-radius:5px;background:#fff}.k-R{background:#ff3b30!important}.k-G{background:#2fd158!important}.k-B{background:#3478ff!important}.k-A{background:#ff9f0a!important}.k-L{background:#c5f03c!important}.k-M{background:#a5f5cf!important}.k-C{background:#22d3ee!important}.k-H{background:#ffdcae!important}.k-J{background:#ffe03b!important}.niveaux:has(.k-J) .k-M{background:#ff3da5!important}
+.chiffres.deux{grid-template-columns:1fr 1fr}#coul-r .alerte{margin-top:12px}.nuances a{color:var(--txt)}.nuances td:first-child{width:46px!important}.bande{height:72px;border-radius:var(--r);border:1px solid var(--trait);margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -421,6 +428,7 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
     corbeille: trait('<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5"/>'),
     hanglab: trait('<path d="M3 5h18M3 9h18M3 9l4-4 4 4 4-4 4 4M8 9v4M16 9v4"/><path d="M5.5 18a2.5 2.5 0 0 1 5 0zM13.500 18a2.5 2.5 0 0 1 5 0z"/>'),
     dipswitch: trait('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 9v6M12 9v6M16.5 9v6"/><path d="M7.5 9v1.5M12 13.5V15M16.5 9v1.5" stroke-width="4"/>'),
+    colorlab: trait('<circle cx="12" cy="8.5" r="4.8"/><circle cx="8.3" cy="15" r="4.8"/><circle cx="15.7" cy="15" r="4.8"/>'),
     dmxcount: trait('<circle cx="12" cy="12" r="8"/><path d="M8.5 13h.01M10 9.5h.01M14 9.5h.01M15.5 13h.01M12 15.5h.01" stroke-width="2.6"/>')
   };
   var LABS = [
@@ -429,7 +437,8 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
     ["beamlab", "BeamLab", "Diamètre du faisceau et éclairement selon la distance et le zoom."],
     ["hanglab", "HangLab", "Poids, puissance, courant et circuits d’un pont complet."],
     ["dmxcount", "DMX Count", "Canaux, univers et adresses d’une liste de projecteurs."],
-    ["dipswitch", "DipSwitch", "Position des interrupteurs DIP pour une adresse DMX, et l’inverse."]
+    ["dipswitch", "DipSwitch", "Position des interrupteurs DIP pour une adresse DMX, et l’inverse."],
+    ["colorlab", "ColorLab", "Retrouver un filtre LEE ou Rosco avec un projecteur, et l’inverse."]
   ];
   var favoris = lire("favoris", []);
   var listeFavoris = () => favoris.map(fiche).filter(Boolean);
@@ -559,7 +568,7 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
   <div class="barre entre haut"><div><span class="marque">${e(f.marque)}</span><h1>${e(f.modele)}</h1><span class="doux">${e(f.type)}</span> ${statut(f)}</div><button class="grand-coeur" data-a="favori" data-f="${id}" aria-pressed="${estFavori(f.id)}">${ICONES.coeur}<span>${estFavori(f.id) ? "Dans mes favoris" : "Ajouter aux favoris"}</span></button></div>
   ${photo(f) ? `<figure class="photo"><img src="${e(photo(f))}" alt="${e(f.marque)} ${e(f.modele)}">${f.credit ? `<figcaption>Photo : ${e(f.credit)}</figcaption>` : ""}</figure>` : `<button class="photo-vide" data-a="photo" data-f="${id}">Ajouter une photo</button>`}
   <div class="chiffres"><div><strong>${val.w(f)}</strong><span>Puissance</span></div><div><strong>${val.kg(f)}</strong><span>Poids</span></div><div><strong>${val.zoom(f)}</strong><span>Zoom</span></div><div><strong>${val.lm(f)}</strong><span>Flux</span></div></div>
-  <nav class="labs" aria-label="Utiliser ce projecteur"><a href="#comparelab/${id}">${ICONES.comparelab}Comparer<small>CompareLab</small></a><a href="#equalab/${id}">${ICONES.equalab}Équivalents<small>EquaLab</small></a><a href="#beamlab/${id}">${ICONES.beamlab}Faisceau<small>BeamLab</small></a><button data-a="accrocher" data-f="${id}" data-v="hanglab">${ICONES.hanglab}Accrocher<small>HangLab</small></button><button data-a="accrocher" data-f="${id}" data-v="dmxcount">${ICONES.dmxcount}Patcher<small>DMX Count</small></button></nav>
+  <nav class="labs" aria-label="Utiliser ce projecteur"><a href="#comparelab/${id}">${ICONES.comparelab}Comparer<small>CompareLab</small></a><a href="#equalab/${id}">${ICONES.equalab}Équivalents<small>EquaLab</small></a><a href="#beamlab/${id}">${ICONES.beamlab}Faisceau<small>BeamLab</small></a><button data-a="accrocher" data-f="${id}" data-v="hanglab">${ICONES.hanglab}Accrocher<small>HangLab</small></button><button data-a="accrocher" data-f="${id}" data-v="dmxcount">${ICONES.dmxcount}Patcher<small>DMX Count</small></button><a href="#colorlab/${id}">${ICONES.colorlab}Couleurs<small>ColorLab</small></a></nav>
   ${f.statut === "verifie" ? "" : `<div class="alerte"><p>${vide(f) ? "Fiche sans données : aucune documentation trouvée pour ce modèle." : `Fiche pas encore vérifiée : ${/open-fixture-library/.test(f.lien) ? "ces valeurs viennent d’une base communautaire" : f.lien ? "la documentation trouvée est incomplète, ou ne vient pas du constructeur" : "ces valeurs ont été saisies sans source"}. Contrôle la documentation avant de t’y fier.`}</p></div>`}
   <div class="grille deux">${t("Caractéristiques", [["Puissance maximale", val.w(f)], ["Poids", val.kg(f)], ["Dimensions", e(f.dim)], ["Indice IP", e(f.ip)]])}
   ${t("Optique", [["Zoom", val.zoom(f)], ["Flux", val.lm(f)], ["Source", e(f.src)], ["Température de couleur", f.ct ? nb(f.ct) + " K" : ""]])}
@@ -601,8 +610,8 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
       const kgAccroche = machines * show.kgAccroche;
       return { p, machines, kgMachines, kgAccroche, kgPont: p.kgPont, total: kgMachines + kgAccroche + p.kgPont, inconnues, aVerifier };
     });
-    const somme = (k) => positions.reduce((a, x) => a + x[k], 0);
-    return { positions, machines: somme("machines"), total: somme("total"), inconnues: somme("inconnues"), aVerifier: somme("aVerifier") };
+    const somme2 = (k) => positions.reduce((a, x) => a + x[k], 0);
+    return { positions, machines: somme2("machines"), total: somme2("total"), inconnues: somme2("inconnues"), aVerifier: somme2("aVerifier") };
   }
   function electricite(show, index) {
     const capacite = show.calibre * 230 * show.marge / 100;
@@ -713,13 +722,108 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
     const tiennent = Math.max(0, Math.min(nombre, Math.floor((513 - depart) / canaux)));
     return { adresses: Array.from({ length: tiennent }, (_, i) => depart + i * canaux), reste: nombre - tiennent };
   }
+  var xyz = ({ x, y }, Y) => [x / y * Y, Y, (1 - x - y) / y * Y];
+  var enXy = ([X, Y, Z]) => ({ x: X / (X + Y + Z), y: Y / (X + Y + Z) });
+  var LEDS = {
+    R: { nom: "Rouge", x: 0.7, y: 0.299, f: 78 },
+    G: { nom: "Vert", x: 0.17, y: 0.71, f: 135 },
+    B: { nom: "Bleu", x: 0.152, y: 0.028, f: 21 },
+    W: { nom: "Blanc", x: 0.31, y: 0.32, f: 182 },
+    H: { nom: "Blanc chaud", x: 0.44, y: 0.403, f: 170 },
+    A: { nom: "Ambre", x: 0.57, y: 0.42, f: 101 },
+    L: { nom: "Citron", x: 0.41, y: 0.55, f: 159 },
+    M: { nom: "Menthe", x: 0.37, y: 0.46, f: 152 },
+    C: { nom: "Cyan", x: 0.08, y: 0.5, f: 95 }
+  };
+  var sourcesLed = (systeme) => [...systeme].map((k) => ({ k, nom: LEDS[k].nom, v: xyz(LEDS[k], LEDS[k].f) }));
+  var cloche = (l, m, a, b) => Math.exp(-0.5 * ((l - m) * (l < m ? a : b)) ** 2);
+  var oeil = (l) => [1.056 * cloche(l, 599.8, 0.0264, 0.0323) + 0.362 * cloche(l, 442, 0.0624, 0.0374) - 0.065 * cloche(l, 501.1, 0.049, 0.0382), 0.821 * cloche(l, 568.8, 0.0213, 0.0247) + 0.286 * cloche(l, 530.9, 0.0613, 0.0322), 1.217 * cloche(l, 437, 0.0845, 0.0278) + 0.681 * cloche(l, 459, 0.0385, 0.0725)];
+  function sourcesCmj(kelvins = 6500) {
+    const bande = (a, b) => {
+      const s2 = [0, 0, 0];
+      for (let l = a; l < b; l += 5) {
+        const p = (l / 560) ** -5 / (Math.exp(14388e3 / (l * kelvins)) - 1);
+        oeil(l).forEach((c, i) => s2[i] += c * p);
+      }
+      return s2;
+    };
+    return [["C", "Cyan", 590, 705], ["M", "Magenta", 490, 590], ["J", "Jaune", 400, 490]].map(([k, nom, a, b]) => ({ k, nom, v: bande(a, b), retire: true }));
+  }
+  var somme = (S, d) => S.reduce((t, s2, i) => t.map((v, j) => v + s2.v[j] * d[i]), [0, 0, 0]);
+  var melange = (sources2, d) => {
+    const t = somme(sources2, d);
+    return t[1] > 1e-9 ? { ...enXy(t), Y: t[1] } : null;
+  };
+  function exact(S, { x, y }) {
+    const A = S.map((s2) => [s2.v[0] - x / y * s2.v[1], s2.v[2] - (1 - x - y) / y * s2.v[1]]), n = S.length;
+    let mieux = null;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const D = A[i][0] * A[j][1] - A[j][0] * A[i][1];
+      if (Math.abs(D) < 1e-12) continue;
+      for (let m = 1; m < 1 << n; m++) {
+        if (m >> i & 1 || m >> j & 1) continue;
+        let p = 0, q = 0, Y = 0;
+        for (let k = 0; k < n; k++) if (m >> k & 1) {
+          p += A[k][0];
+          q += A[k][1];
+          Y += S[k].v[1];
+        }
+        const a = (-p * A[j][1] + q * A[j][0]) / D, b = (-q * A[i][0] + p * A[i][1]) / D;
+        if (a < -1e-9 || b < -1e-9 || a > 1 + 1e-9 || b > 1 + 1e-9) continue;
+        Y += a * S[i].v[1] + b * S[j].v[1];
+        if (!mieux || Y > mieux.Y) mieux = { Y, d: S.map((_, k) => k === i ? Math.max(0, Math.min(1, a)) : k === j ? Math.max(0, Math.min(1, b)) : m >> k & 1) };
+      }
+    }
+    return mieux;
+  }
+  function reproduire(sources2, cible) {
+    const plein = melange(sources2, sources2.map(() => 1)), vers = (t2) => ({ x: cible.x + (plein.x - cible.x) * t2, y: cible.y + (plein.y - cible.y) * t2 });
+    let r = exact(sources2, cible), t = 0;
+    if (!r) {
+      let a = 0, b = 1;
+      for (let i = 0; i < 16; i++) {
+        const m = (a + b) / 2;
+        exact(sources2, vers(m)) ? b = m : a = m;
+      }
+      t = b;
+      r = exact(sources2, vers(t)) || { d: sources2.map(() => 1), Y: plein.Y };
+    }
+    const obtenu = melange(sources2, r.d);
+    return { d: r.d, part: r.Y / plein.Y, ecart: ecartCouleur(cible, obtenu), obtenu };
+  }
+  var uv = ({ x, y }) => {
+    const k = -2 * x + 12 * y + 3;
+    return [4 * x / k, 9 * y / k];
+  };
+  var ecartCouleur = (a, b) => {
+    const [u, v] = uv(a), [w, z] = uv(b);
+    return Math.hypot(u - w, v - z);
+  };
+  var BLANCS = { halogene: { x: 0.4234, y: 0.399 }, jour: { x: 0.3127, y: 0.329 } };
+  function apercu(c, blanc) {
+    const a = xyz(c, 1), b = xyz(blanc, 1), d = xyz(BLANCS.jour, 1), [X, Y, Z] = a.map((v, i) => v / b[i] * d[i]);
+    const l = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z].map((v) => Math.max(0, v)), m = Math.max(...l, 1e-9);
+    return "#" + l.map((v) => Math.round(255 * (v / m) ** (1 / 2.2)).toString(16).padStart(2, "0")).join("");
+  }
+  function systemeCouleur(f) {
+    const t = (f.src || "").toLowerCase();
+    if (!t || /^laser rgb/.test(t)) return null;
+    if (/halog|e27/.test(t)) return "GEL";
+    const tete = t.split(/\d|, et | et (?:aura|anneau|panneau|led)/)[0], m = tete.match(/\brgb([wal]*)/);
+    if (m) {
+      const l = m[1].toUpperCase(), a = { W: /blanc(?! chaud)/, H: /blanc chaud/, A: /ambre/, L: /citron/, M: /menthe/, C: /cyan/ };
+      return "RGB" + Object.keys(a).filter((k) => l.includes(k) || a[k].test(tete)).join("");
+    }
+    if (/blanc|décharge|phosphore/.test(tete) || /^\d* ?lampes?/.test(t)) return /^(Spot|Wash|Beam|Hybride)$/.test(f.type) ? "CMJ" : "GEL";
+    return null;
+  }
 
   // ../../home/user/allinlight/js/outils.js
   var entete = (nom, texte) => `<p class="fil"><a href="#tools">Tools</a> / ${nom}</p><h1>${nom}</h1><p class="doux">${texte}</p>`;
   var lien = (f) => `<a href="#fiche/${e(f.id)}">${e(nomF(f))}</a>`;
   var vTools = () => `<h1>Tools</h1><p class="doux">Chaque outil part d’un projecteur du catalogue. Tu peux aussi les ouvrir directement depuis une fiche.</p>
   <div class="grille portes">${LABS.map(([k, n, t]) => `<a class="carte" href="#${k}">${ICONES[k]}<h2>${n}</h2><span class="doux petit">${t}</span></a>`).join("")}</div>
-  <h2 style="margin-top:32px">Prévus ensuite</h2><p class="doux">Import MVR et ColorLab (correspondance des filtres couleur avec les valeurs RGB d’un projecteur).</p>`;
+  <h2 style="margin-top:32px">Prévus ensuite</h2><p class="doux">Import MVR.</p>`;
   var place = (f, a, titre) => f ? `<div class="carte place"><div class="tete"><span class="marque">${e(f.marque)}</span>${coeur(f)}</div><h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><p class="petit doux">${e(f.type)} ${statut(f)}</p><button data-a="${a}">Changer</button></div>` : `<button class="place libre" data-a="${a}">${titre}</button>`;
   var reference = (f, a) => `<section class="carte ref"><div><span class="marque">${e(f.marque)}</span> <h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><br><span class="petit doux">${val.lm(f)} · ${val.kg(f)} · ${val.w(f)} · ${val.zoom(f)}</span></div>${coeur(f)}<button data-a="${a}">Changer</button></section>`;
   var LONGS = { "P Max": "Puissance maximale", "Temp Couleur": "Température de couleur" };
@@ -887,6 +991,580 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
   <details class="petit doux"><summary>À vérifier sur l’appareil</summary><p>Chaque interrupteur sur ON ajoute sa valeur : 1, 2, 4, 8, 16, 32, 64, 128, 256. Le 10 ne compte pas dans l’adresse. Selon l’appareil, il choisit le mode DMX ou une autre fonction : regarde sa notice.</p><p>Quelques appareils comptent à partir de zéro. Si le tien répond avec un canal de décalage, coche « Adresse 1 = tout à OFF ».</p></details>`;
   }
 
+  // ../../home/user/allinlight/js/filtres.js
+  var GAMMES = ["LEE", "Rosco Supergel", "Roscolux"];
+  var FILTRES = [
+    [0, "002", "Rose Pink", "ff78dc", 491, 287, 34.2, 328, 202, 32.7],
+    [0, "003", "Lavender Tint", "faf0fa", 422, 387, 75, 303, 300, 75.7],
+    [0, "004", "Medium Bastard Amber", "ffc8b4", 488, 391, 65.5, 370, 335, 64.1],
+    [0, "007", "Pale Yellow", "fafad2", 446, 423, 87.2, 339, 363, 85.4],
+    [0, "008", "Dark Salmon", "fc9b80", 580, 374, 43, 498, 347, 35.4],
+    [0, "009", "Pale Amber Gold", "fcd7b3", 479, 417, 75, 376, 371, 71.1],
+    [0, "010", "Medium Yellow", "ffff00", 492, 479, 88.1, 426, 509, 86.5],
+    [0, "013", "Straw Tint", "fcd89b", 485, 428, 75.7, 392, 392, 72.1],
+    [0, "015", "Deep Straw", "ffcd00", 549, 443, 67.5, 517, 460, 60.8],
+    [0, "017", "Surprise Peach", "e68c64", 544, 395, 21.9, 439, 372, 19.6],
+    [0, "019", "Fire", "ff4600", 665, 330, 24, 664, 310, 18.9],
+    [0, "020", "Medium Amber", "ffbe55", 558, 424, 56.8, 523, 419, 50.7],
+    [0, "021", "Gold Amber", "ff8c32", 611, 383, 39.5, 586, 396, 31.1],
+    [0, "022", "Dark Amber", "ff6900", 643, 355, 30.5, 624, 371, 23.9],
+    [0, "024", "Scarlet", "ff5a64", 634, 330, 25.5, 561, 296, 18.7],
+    [0, "025", "Sunset Red", "ff6e46", 620, 354, 34.2, 566, 359, 26.4],
+    [0, "026", "Bright Red", "e6003c", 701, 299, 9.1, 712, 281, 8.6],
+    [0, "027", "Medium Red", "c8003c", 709, 286, 5.3, 682, 288, 3.6],
+    [0, "029", "Plasa Red", "e1003c", 702, 298, 8.7, 693, 303, 5.8],
+    [0, "035", "Light Pink", "ffc8d2", 462, 370, 64, 335, 289, 61.3],
+    [0, "036", "Medium Pink", "ffa0b9", 495, 345, 48.2, 360, 268, 45.4],
+    [0, "046", "Dark Magenta", "dc005a", 644, 282, 8.2, 529, 237, 6],
+    [0, "048", "Rose Purple", "e66eaf", 454, 259, 16.7, 288, 167, 13.9],
+    [0, "049", "Medium Purple", "be0091", 474, 197, 5.8, 283, 101, 4.7],
+    [0, "052", "Light Lavender", "e6aafa", 391, 315, 31.4, 259, 218, 33],
+    [0, "053", "Paler Lavender", "e6e6fa", 402, 378, 60.5, 284, 284, 62.2],
+    [0, "058", "Lavender", "b46ef0", 312, 185, 8, 212, 99, 8.9],
+    [0, "061", "Mist Blue", "dcf5ff", 377, 385, 60, 268, 284, 62.4],
+    [0, "063", "Pale Blue", "d2f5ff", 358, 376, 52, 252, 270, 54.4],
+    [0, "068", "Sky Blue", "46b4f0", 174, 207, 9.4, 151, 128, 13.4],
+    [0, "071", "Tokyo Blue", "0000b4", 154, 35, 0.3, 151, 30, 1],
+    [0, "075", "Evening Blue", "64a0f0", 198, 192, 8.5, 158, 117, 12.5],
+    [0, "079", "Just Blue", "3c8cd2", 153, 139, 4.3, 145, 72, 5.6],
+    [0, "085", "Deeper Blue", "006eb9", 150, 95, 1.5, 143, 65, 2.5],
+    [0, "088", "Lime Green", "dcff64", 429, 505, 69.8, 356, 511, 70.9],
+    [0, "089", "Moss Green", "5adc5a", 311, 580, 28, 259, 547, 29.8],
+    [0, "090", "Dark Yellow Green", "00be00", 196, 685, 9, 184, 641, 10.9],
+    [0, "100", "Spring Yellow", "f5ff00", 479, 481, 86.5, 410, 502, 84.2],
+    [0, "101", "Yellow", "fff500", 508, 473, 80.7, 451, 507, 80],
+    [0, "102", "Light Amber", "ffdc5f", 505, 450, 78, 434, 440, 75.1],
+    [0, "103", "Straw", "fceacc", 458, 416, 84.8, 336, 359, 81.6],
+    [0, "104", "Deep Amber", "ffdc00", 532, 451, 73, 496, 462, 63.9],
+    [0, "105", "Orange", "ffa000", 590, 406, 50, 563, 428, 41.3],
+    [0, "106", "Primary Red", "f00032", 693, 305, 12.8, 699, 285, 9.3],
+    [0, "107", "Light Rose", "ffa5af", 508, 365, 54, 407, 284, 48],
+    [0, "108", "English Rose", "fcbea9", 515, 397, 61.5, 412, 352, 57.1],
+    [0, "109", "Light Salmon", "ffb2af", 497, 371, 58, 391, 295, 54.9],
+    [0, "110", "Middle Rose", "ffb4c8", 478, 354, 54.4, 351, 249, 47.5],
+    [0, "111", "Dark Pink", "ff8cbe", 522, 324, 39.7, 389, 215, 31.9],
+    [0, "113", "Magenta", "ff0064", 662, 290, 14.7, 563, 217, 10.9],
+    [0, "115", "Peacock Blue", "00ebc8", 198, 414, 28.6, 134, 296, 35.2],
+    [0, "116", "Medium Blue-Green", "00c8b9", 130, 400, 12.4, 113, 280, 16.5],
+    [0, "117", "Steel Blue", "b4faf5", 332, 390, 53, 223, 278, 54.7],
+    [0, "118", "Light Blue", "00e1eb", 174, 309, 19.2, 154, 196, 22.2],
+    [0, "119", "Dark Blue", "0078c8", 137, 109, 2.3, 142, 54, 3.1],
+    [0, "120", "Deep Blue", "005fbe", 147, 68, 1.1, 149, 51, 2.1],
+    [0, "121", "LEE Green", "b4ff64", 392, 530, 58, 302, 534, 64],
+    [0, "122", "Fern Green", "78fa6e", 336, 549, 45.7, 234, 543, 51.5],
+    [0, "124", "Dark Green", "00dc78", 212, 618, 25.6, 179, 576, 29.7],
+    [0, "126", "Mauve", "be009b", 463, 180, 5, 287, 82, 4.1],
+    [0, "127", "Smokey Pink", "e16273", 530, 340, 11.8, 397, 265, 12],
+    [0, "128", "Bright Pink", "ff50b4", 565, 256, 18.8, 401, 151, 13.7],
+    [0, "130", "Clear", "ffffff", 425, 400, 89.2, 311, 317, 95],
+    [0, "131", "Marine Blue", "64fad2", 268, 419, 37, 199, 305, 41.3],
+    [0, "132", "Medium Blue", "00a0dc", 148, 195, 7, 137, 110, 8.3],
+    [0, "134", "Golden Amber", "faa873", 559, 398, 43.2, 501, 371, 37.8],
+    [0, "135", "Deep Golden Amber", "ff5f00", 649, 350, 26.5, 637, 362, 19.5],
+    [0, "136", "Pale Lavender", "f0bee6", 412, 348, 42.8, 288, 254, 43.2],
+    [0, "137", "Special Lavender", "c8b4e6", 348, 300, 28, 231, 175, 26.4],
+    [0, "138", "Pale Green", "dcffa0", 419, 463, 75, 331, 433, 79.9],
+    [0, "139", "Primary Green", "4bc300", 212, 717, 10.1, 196, 712, 11.9],
+    [0, "140", "Summer Blue", "87f0eb", 277, 367, 36.8, 201, 245, 41.4],
+    [0, "141", "Bright Blue", "00d2e6", 147, 267, 14, 129, 159, 17.9],
+    [0, "142", "Pale Violet", "aaaaf0", 306, 262, 19.4, 209, 148, 20.1],
+    [0, "143", "Pale Navy Blue", "64bed2", 241, 320, 13.1, 170, 205, 16.2],
+    [0, "144", "No Colour Blue", "5ae1e6", 237, 348, 28.3, 183, 228, 32.4],
+    [0, "147", "Apricot", "fcb98c", 534, 404, 58.3, 446, 381, 53],
+    [0, "148", "Bright Rose", "ff507d", 617, 302, 21.1, 482, 238, 14.4],
+    [0, "151", "Gold Tint", "ffcdc3", 480, 392, 69, 361, 321, 69.4],
+    [0, "152", "Pale Gold", "ffd2c1", 472, 400, 74.2, 370, 332, 70.7],
+    [0, "153", "Pale Salmon", "ffc8c8", 473, 378, 67.1, 362, 303, 64.9],
+    [0, "154", "Pale Rose", "ffd5cf", 465, 393, 73.1, 350, 318, 73.4],
+    [0, "156", "Chocolate", "e1b48c", 497, 412, 24.7, 380, 363, 26.4],
+    [0, "157", "Pink", "ff92a3", 558, 348, 40.1, 457, 272, 36.4],
+    [0, "158", "Deep Orange", "ff8700", 612, 387, 40.6, 588, 403, 29.9],
+    [0, "159", "No Colour Straw", "fffaeb", 436, 409, 87.5, 325, 337, 89.4],
+    [0, "161", "Slate Blue", "7dd2f5", 250, 291, 21.5, 176, 176, 24.8],
+    [0, "162", "Bastard Amber", "fcded8", 458, 402, 79.5, 348, 328, 77.7],
+    [0, "164", "Flame Red", "ff3200", 663, 327, 23.2, 659, 302, 18],
+    [0, "165", "Daylight Blue", "5ac8eb", 211, 273, 17.3, 159, 158, 20],
+    [0, "169", "Lilac Tint", "fadcf0", 418, 372, 57.4, 294, 281, 59.5],
+    [0, "170", "Deep Lavender", "e6aadc", 412, 317, 24.3, 278, 211, 25.7],
+    [0, "172", "Lagoon Blue", "00dcdc", 151, 332, 16.3, 141, 220, 25.4],
+    [0, "174", "Dark Steel Blue", "afe1fa", 302, 330, 30.3, 204, 205, 30],
+    [0, "176", "Loving Amber", "ffaaa0", 520, 375, 55, 407, 321, 50.2],
+    [0, "179", "Chrome Orange", "ffbe00", 560, 432, 61, 520, 460, 54],
+    [0, "180", "Dark Lavender", "a064e6", 283, 164, 6.9, 191, 72, 6.6],
+    [0, "181", "Congo Blue", "5000aa", 187, 58, 0.6, 158, 35, 0.8],
+    [0, "182", "Light Red", "f50000", 686, 311, 15, 670, 313, 11],
+    [0, "183", "Moonlight Blue", "00d7e3", 150, 289, 15.5, 128, 168, 18.7],
+    [0, "184", "Cosmetic Peach", "f0e1d7", 440, 402, 60, 328, 328, 58.6],
+    [0, "186", "Cosmetic Silver Rose", "f8dcdd", 441, 389, 60.1, 323, 308, 59.7],
+    [0, "187", "Cosmetic Rouge", "f5e4d7", 452, 398, 58.3, 336, 328, 58.8],
+    [0, "189", "Cosmetic Silver Moss", "eeedd8", 437, 416, 69.4, 327, 347, 71.7],
+    [0, "191", "Cosmetic Aqua Blue", "e9eeee", 411, 404, 64.2, 300, 318, 65.8],
+    [0, "192", "Flesh Pink", "ff8cb4", 527, 331, 41.4, 410, 237, 34.9],
+    [0, "194", "Surprise Pink", "be8cf0", 364, 293, 22.4, 240, 183, 22.3],
+    [0, "195", "Zenith Blue", "006ed2", 154, 98, 2.5, 142, 46, 2.7],
+    [0, "196", "True Blue", "78d2e6", 255, 319, 23.9, 175, 197, 26.6],
+    [0, "197", "Alice Blue", "82aae6", 235, 225, 9, 164, 118, 10.4],
+    [0, "198", "Palace Blue", "6478c8", 185, 119, 1.1, 159, 66, 1.7],
+    [0, "199", "Regal Blue", "6464e6", 204, 120, 3.8, 161, 70, 5.4],
+    [0, "200", "Double C.T. Blue", "91bef5", 250, 256, 14.9, 179, 155, 16.2],
+    [0, "201", "Full C.T. Blue", "c3e1fa", 330, 339, 35, 228, 233, 34],
+    [0, "202", "Half C.T. Blue", "d7f0ff", 372, 374, 53.2, 261, 273, 54.9],
+    [0, "203", "Quarter C.T. Blue", "ebfcff", 398, 390, 70.5, 285, 294, 69.3],
+    [0, "204", "Full C.T. Orange", "fac387", 510, 420, 62.8, 437, 392, 55.4],
+    [0, "205", "Half C.T. Orange", "fcd9b1", 474, 417, 74.5, 374, 364, 70.8],
+    [0, "206", "Quarter C.T. Orange", "fcead6", 450, 410, 82.6, 346, 340, 79.1],
+    [0, "207", "Full C.T. Orange + .3ND", "f0b46b", 515, 423, 32.6, 435, 386, 32.5],
+    [0, "208", "Full C.T. Orange + .6ND", "e6a550", 516, 419, 16.4, 442, 394, 15.6],
+    [0, "209", "0.3ND", "c8c8c8", 423, 404, 50, 310, 319, 51.2],
+    [0, "210", "0.6ND", "a5a5a5", 423, 407, 24.5, 308, 317, 23.5],
+    [0, "211", "0.9ND", "828282", 421, 421, 11.8, 310, 322, 13.7],
+    [0, "212", "L.C.T.Yellow (Y1)", "fffad7", 442, 418, 88.8, 340, 363, 88.7],
+    [0, "213", "White Flame Green", "e6fcdc", 410, 427, 80, 317, 359, 80],
+    [0, "218", "Eighth C.T. Blue", "f5ffff", 411, 395, 80.2, 299, 307, 81.3],
+    [0, "219", "LEE Fluorescent Green", "9bdcaf", 319, 426, 27.1, 219, 334, 31],
+    [0, "223", "Eighth C.T. Orange", "fff3e8", 440, 406, 85, 328, 332, 85.2],
+    [0, "226", "LEE U.V.", "fffffa", 426, 401, 89.8, 314, 321, 91.5],
+    [0, "230", "Super Correction L.C.T. Yellow", "dcbe8c", 465, 417, 42.8, 367, 368, 41.9],
+    [0, "232", "Super Correction W.F. Green", "edbe83", 502, 417, 41.8, 423, 385, 37.4],
+    [0, "236", "H.M.I. (to Tungsten)", "fac795", 509, 412, 61.1, 426, 376, 58.2],
+    [0, "237", "C.I.D. (to Tungsten)", "fcb292", 533, 389, 47, 430, 365, 38.5],
+    [0, "238", "C.S.I. (to Tungsten)", "f5b9aa", 495, 378, 38.4, 372, 331, 29.8],
+    [0, "241", "LEE Fluorescent 5700 Kelvin", "aadcc3", 324, 396, 29, 231, 290, 27.4],
+    [0, "242", "LEE Fluorescent 4300 Kelvin", "b9e6b9", 358, 436, 39.3, 262, 346, 37.3],
+    [0, "243", "LEE Fluorescent 3600 Kelvin", "cdf5af", 381, 446, 50.9, 286, 370, 45.7],
+    [0, "244", "LEE Plus Green", "e6fabe", 421, 447, 74, 324, 388, 74.2],
+    [0, "245", "Half Plus Green", "f0fcd2", 423, 425, 81.6, 319, 355, 81.7],
+    [0, "246", "Quarter Plus Green", "f5ffe6", 424, 413, 85, 315, 337, 84.6],
+    [0, "247", "LEE Minus Green", "fac3d7", 457, 359, 60, 325, 279, 57.8],
+    [0, "248", "Half Minus Green", "ffe2e4", 441, 378, 71, 317, 297, 72],
+    [0, "249", "Quarter Minus Green", "ffecf0", 433, 389, 80.5, 312, 307, 82.4],
+    [0, "278", "Eighth Plus Green", "f3fff3", 425, 406, 89.5, 313, 327, 87.8],
+    [0, "279", "Eighth Minus Green", "fff3f7", 430, 393, 84.6, 312, 311, 86.5],
+    [0, "281", "Three Quarter C.T. Blue", "cde6fa", 349, 350, 40.3, 239, 258, 45.5],
+    [0, "283", "One and a Half C.T. Blue", "afd9f5", 287, 299, 21.2, 201, 188, 24.4],
+    [0, "285", "Three Quarter C.T. Orange", "fccd94", 498, 420, 67.1, 400, 387, 61.3],
+    [0, "286", "One and a Half C.T. Orange", "ffb464", 546, 417, 54.3, 478, 422, 48.2],
+    [0, "287", "Double C.T. Orange", "ffa055", 568, 409, 47.4, 514, 424, 40.9],
+    [0, "298", "0.15ND", "e6e6e6", 425, 402, 71.1, 311, 319, 69.3],
+    [0, "299", "1.2ND", "5f5f5f", 417, 405, 5.8, 308, 315, 6.6],
+    [0, "322", "Soft Green", "41f5be", 256, 472, 31.5, 201, 364, 38.3],
+    [0, "323", "Jade", "00e1aa", 194, 484, 25.8, 165, 367, 32],
+    [0, "327", "Forest Green", "008c50", 185, 585, 3.5, 162, 496, 4.2],
+    [0, "328", "Follies Pink", "ff64c8", 532, 266, 24.6, 335, 180, 21.6],
+    [0, "332", "Special Rose Pink", "ff3787", 620, 268, 14, 465, 193, 10.5],
+    [0, "343", "Special Medium Lavender", "8c00d2", 274, 139, 4.5, 182, 81, 6],
+    [0, "345", "Fuchsia Pink", "cd6ed7", 395, 255, 15.2, 252, 156, 15.5],
+    [0, "352", "Glacier Blue", "5ac8e1", 217, 304, 18.8, 171, 190, 23.4],
+    [0, "353", "Lighter Blue", "61e8e3", 250, 366, 34.5, 193, 246, 41],
+    [0, "354", "Special Steel Blue", "00f0d7", 208, 398, 31.1, 173, 265, 39.2],
+    [0, "363", "Special Medium Blue", "006ec3", 141, 95, 2.1, 141, 70, 4.2],
+    [0, "366", "Cornflower", "aad2f0", 280, 292, 14.4, 193, 190, 17.7],
+    [0, "441", "Full C.T. Straw", "fac084", 515, 419, 61.8, 426, 407, 57.3],
+    [0, "442", "Half C.T. Straw", "fcdcad", 474, 420, 73.8, 370, 378, 71.2],
+    [0, "443", "Quarter C.T. Straw", "fcefdb", 448, 412, 82, 338, 349, 79.8],
+    [0, "444", "Eighth C.T. Straw", "faf3e8", 435, 405, 84.4, 323, 332, 83.1],
+    [0, "500", "Double New Colour Blue", "b4d2ff", 290, 296, 20.1, 200, 187, 23.3],
+    [0, "501", "New Colour Blue (Robertson Blue)", "d7ebfa", 357, 356, 40.6, 246, 249, 43.4],
+    [0, "502", "Half New Colour Blue", "e1f0ff", 391, 378, 59.7, 276, 281, 61.6],
+    [0, "503", "Quarter New Colour Blue", "f4faff", 408, 390, 73.5, 293, 299, 74.5],
+    [0, "504", "Waterfront Green", "d2f5dc", 375, 410, 55.2, 271, 317, 58.2],
+    [0, "505", "Sally Green", "e3ff5a", 439, 503, 71.1, 370, 520, 72.4],
+    [0, "506", "Marlene", "ffdace", 469, 404, 70.4, 358, 344, 67.3],
+    [0, "507", "Madge", "f85000", 668, 331, 19.4, 662, 337, 13.6],
+    [0, "508", "Midnight Maya", "5a46c3", 217, 106, 2.1, 164, 61, 3],
+    [0, "525", "Argent Blue", "8eb4fa", 236, 237, 13.5, 171, 143, 17.1],
+    [0, "550", "ALD Gold", "e3ca3c", 529, 441, 51.2, 471, 461, 46.8],
+    [0, "600", "Arctic White", "98a8aa", 332, 337, 8.7, 230, 223, 9.5],
+    [0, "601", "Silver", "90a0a0", 359, 359, 8.5, 244, 248, 9],
+    [0, "602", "Platinum", "a5a5aa", 374, 368, 14.5, 261, 267, 15.3],
+    [0, "603", "Moonlight White", "c8c8cd", 380, 373, 27.3, 268, 271, 28.3],
+    [0, "642", "Half Mustard Yellow", "968200", 526, 471, 15.1, 500, 496, 13.7],
+    [0, "650", "Industry Sodium", "c8a862", 482, 440, 35.5, 397, 424, 34.1],
+    [0, "651", "HI Sodium", "ff9b5f", 528, 413, 54.2, 444, 396, 48.8],
+    [0, "652", "Urban Sodium", "ff8246", 587, 389, 26.3, 535, 399, 21.9],
+    [0, "653", "LO Sodium", "965500", 582, 410, 2.8, 540, 443, 2.4],
+    [0, "700", "Perfect Lavender", "7d00cd", 263, 128, 3.9, 177, 70, 4.8],
+    [0, "702", "Special Pale Lavender", "e6d2f0", 403, 365, 53.2, 281, 269, 54.1],
+    [0, "703", "Cold Lavender", "d282dc", 390, 286, 20.4, 255, 181, 20.4],
+    [0, "704", "Lily", "f0aafa", 404, 322, 38.8, 267, 221, 40],
+    [0, "706", "King Fals Lavender", "6e46c8", 271, 168, 4.7, 186, 91, 5.5],
+    [0, "707", "Ultimate Violet", "6400b4", 237, 78, 1.5, 170, 42, 2],
+    [0, "708", "Cool Lavender", "dcebfa", 370, 364, 41.2, 257, 260, 43.4],
+    [0, "709", "Electric Lilac", "c8c8fa", 355, 334, 32.9, 240, 228, 35.2],
+    [0, "710", "Spir Special Blue", "8ca0f0", 254, 225, 9.9, 180, 133, 12.2],
+    [0, "711", "Cold Blue", "aabedc", 319, 318, 12.8, 223, 198, 14.4],
+    [0, "712", "Bedford Blue", "a0bef0", 263, 259, 14.9, 184, 158, 17.9],
+    [0, "713", "J.Winter Blue", "003ca0", 152, 54, 0.5, 148, 37, 1.1],
+    [0, "714", "Elysian Blue", "5a91d2", 177, 163, 4.8, 151, 99, 7.1],
+    [0, "715", "Cabana Blue", "3c6edc", 175, 122, 4.3, 152, 75, 6.8],
+    [0, "716", "Mikkel Blue", "0064d2", 147, 73, 2, 146, 54, 3.9],
+    [0, "719", "Colour Wash Blue", "9bc3f0", 275, 273, 15.8, 188, 171, 19.3],
+    [0, "721", "Berry Blue", "0082e6", 150, 128, 3.7, 147, 84, 6.5],
+    [0, "722", "Bray Blue", "008cd2", 136, 132, 3.1, 139, 85, 5.2],
+    [0, "723", "Virgin Blue", "5082dc", 192, 171, 5, 158, 100, 7],
+    [0, "724", "Ocean Blue", "69e1eb", 251, 339, 29, 189, 222, 36.2],
+    [0, "725", "Old Steel Blue", "bef2f3", 336, 382, 51.2, 239, 270, 56.2],
+    [0, "727", "QFD Blue", "00a5b4", 99, 292, 4.3, 109, 210, 6.6],
+    [0, "728", "Steel Green", "c8ebd2", 358, 402, 41.4, 256, 302, 45.9],
+    [0, "729", "Scuba Blue", "00afaa", 98, 347, 5.7, 110, 241, 8.7],
+    [0, "730", "Liberty Green", "dcffe6", 379, 416, 63, 277, 330, 67.5],
+    [0, "731", "Dirty Ice", "e1fad7", 396, 420, 61.6, 293, 339, 63.8],
+    [0, "733", "Damp Squib", "ebf7cf", 416, 424, 62.6, 312, 351, 63.6],
+    [0, "735", "Velvet Green", "00be78", 111, 621, 7.9, 103, 536, 11.5],
+    [0, "736", "Twickenham Green", "00aa00", 187, 743, 6, 175, 740, 7.2],
+    [0, "738", "JAS Green", "aaff00", 367, 572, 47.4, 315, 587, 52.3],
+    [0, "740", "Aurora Borealis Green", "5a6e00", 354, 625, 3.5, 337, 617, 3.7],
+    [0, "741", "Mustard Yellow", "826400", 524, 475, 3.7, 506, 491, 3.3],
+    [0, "742", "Bram Brown", "e19b50", 516, 423, 12.4, 430, 423, 11.5],
+    [0, "744", "Dirty White", "f8c882", 507, 423, 62.1, 421, 412, 57.9],
+    [0, "746", "Brown", "6e3c00", 558, 425, 1.3, 498, 437, 1.5],
+    [0, "747", "Easy White", "f5b99f", 497, 396, 33.8, 389, 344, 31.1],
+    [0, "748", "Seedy Pink", "e96785", 514, 336, 16.8, 371, 263, 14.8],
+    [0, "749", "Hampshire Rose", "fcd3cd", 455, 393, 76.8, 339, 318, 74],
+    [0, "763", "Wheat", "fcf0d2", 451, 418, 85.9, 343, 357, 84.3],
+    [0, "764", "Sun Colour Straw", "fce6b4", 465, 426, 82.3, 365, 380, 80.5],
+    [0, "765", "LEE Yellow", "ffe591", 478, 440, 83.5, 389, 412, 80.2],
+    [0, "767", "Oklahoma Yellow", "ffe600", 525, 464, 72.9, 480, 501, 67.3],
+    [0, "768", "Egg Yolk Yellow", "ffc600", 557, 438, 63.2, 522, 469, 55.6],
+    [0, "773", "Cardbox Amber", "fcc5b2", 503, 400, 65.8, 400, 351, 60.2],
+    [0, "774", "Soft Amber Key 1", "fcd2be", 474, 403, 62.8, 366, 348, 70.6],
+    [0, "775", "Soft Amber Key 2", "fcc6a5", 509, 403, 63.9, 409, 363, 58.4],
+    [0, "776", "Nectarine", "fcbe9b", 521, 401, 60, 424, 368, 52.9],
+    [0, "777", "Rust", "f58200", 608, 389, 30.3, 576, 416, 24.3],
+    [0, "778", "Millennium Gold", "ff7600", 628, 369, 35.4, 606, 382, 27.3],
+    [0, "779", "Bastard Pink", "fc9885", 582, 369, 47.8, 501, 336, 38.8],
+    [0, "780", "AS Golden Amber", "ff6f00", 636, 363, 34.2, 623, 376, 25.8],
+    [0, "787", "Marius Red", "b9003c", 688, 311, 1.7, 714, 283, 1],
+    [0, "789", "Blood Red", "aa3c32", 677, 315, 1.9, 677, 314, 1.2],
+    [0, "790", "Moroccan Pink", "ffb4a5", 492, 386, 63, 378, 324, 58.1],
+    [0, "793", "Vanity Fair", "ff3ca0", 591, 258, 16.8, 419, 170, 12],
+    [0, "794", "Pretty n Pink", "ffafdc", 473, 340, 52.3, 333, 255, 48.5],
+    [0, "795", "Magical Magenta", "fa46c8", 509, 234, 16.7, 323, 138, 13.3],
+    [0, "797", "Deep Purple", "af0096", 407, 148, 2.8, 235, 65, 2.3],
+    [0, "798", "Chrysalis Pink", "a000be", 302, 122, 3.5, 191, 61, 3.8],
+    [0, "799", "Special KH Lavender", "3c00b4", 185, 55, 0.8, 158, 35, 1.4],
+    [1, "01", "Light Bastard Amber", "fbb39a", 522, 387, 59.4, 392, 324, 51.4],
+    [1, "02", "Bastard Amber", "ffd1ac", 488, 409, 73.7, 360, 347, 68.7],
+    [1, "03", "Dark Bastard Amber", "fbba9a", 517, 401, 62.8, 394, 350, 55.5],
+    [1, "04", "Medium Bastard Amber", "f9b09a", 508, 398, 66.3, 380, 341, 59.4],
+    [1, "05", "Rose Tint", "ffd7d3", 477, 399, 74.4, 341, 326, 70.3],
+    [1, "07", "Pale Yellow", "fdfad1", 467, 425, 86.1, 343, 374, 84.3],
+    [1, "09", "Pale Amber Gold", "ffcb86", 502, 418, 73.9, 385, 377, 67.9],
+    [1, "10", "Medium Yellow", "fff200", 511, 468, 83.9, 440, 514, 78.8],
+    [1, "11", "Light Straw", "ffd21a", 516, 443, 77.2, 428, 444, 70.4],
+    [1, "13", "Straw Tint", "ffd88f", 505, 427, 76.3, 396, 398, 70.1],
+    [1, "14", "Medium Straw", "fcd419", 538, 439, 69.5, 467, 457, 60.9],
+    [1, "15", "Deep Straw", "fecb00", 560, 433, 67.7, 516, 464, 56.3],
+    [1, "19", "Fire", "ff390b", 659, 339, 25.2, 650, 342, 15.6],
+    [1, "20", "Medium Amber", "ff871c", 573, 414, 56.4, 519, 433, 45.5],
+    [1, "21", "Golden Amber", "ff6613", 608, 385, 44.4, 571, 398, 32.5],
+    [1, "22", "Deep Amber", "ff430a", 639, 359, 32, 623, 367, 21.3],
+    [1, "23", "Orange", "ff5a00", 618, 372, 39, 576, 373, 27.6],
+    [1, "24", "Scarlet", "f50014", 635, 336, 26.1, 558, 300, 16.9],
+    [1, "25", "Orange Red", "e51f00", 663, 330, 21.1, 637, 320, 12.8],
+    [1, "26", "Light Red", "d70229", 677, 316, 14.5, 648, 306, 8.5],
+    [1, "27", "Medium Red", "b00202", 692, 302, 4.8, 670, 294, 2.5],
+    [1, "30", "Light Salmon Pink", "ff7a59", 547, 378, 49.8, 422, 322, 40.9],
+    [1, "31", "Salmon Pink", "ff847f", 534, 367, 48.7, 391, 296, 40.8],
+    [1, "32", "Medium Salmon Pink", "ff413c", 585, 350, 36.1, 461, 291, 26.7],
+    [1, "33", "No Color Pink", "ffc2d0", 481, 385, 66.1, 337, 306, 61.9],
+    [1, "35", "Light Pink", "ffa7bb", 480, 383, 65.9, 335, 303, 61.7],
+    [1, "36", "Medium Pink", "ff6d96", 511, 361, 49.7, 357, 278, 43.4],
+    [1, "38", "Light Rose", "ffbbe2", 478, 378, 50.5, 328, 295, 47.5],
+    [1, "39", "Skelton Exotic Sangria", "e800bc", 584, 268, 11.2, 373, 153, 7.2],
+    [1, "40", "Light Salmon", "ff4f1f", 590, 366, 40.7, 492, 326, 30.2],
+    [1, "43", "Deep Pink", "ff3e93", 547, 321, 32.8, 373, 226, 25.6],
+    [1, "45", "Rose", "eb016d", 610, 308, 13.3, 447, 230, 8.9],
+    [1, "46", "Magenta", "bd045d", 643, 298, 7.6, 497, 225, 4.5],
+    [1, "47", "Light Rose Purple", "cc4eb9", 433, 302, 9, 264, 189, 8.8],
+    [1, "48", "Rose Purple", "c800cf", 469, 294, 17.8, 277, 186, 16.4],
+    [1, "49", "Medium Purple", "c900e6", 496, 229, 5.8, 268, 114, 4.5],
+    [1, "50", "Mauve", "bb002c", 591, 343, 14.5, 449, 293, 10.8],
+    [1, "52", "Light Lavender", "ddbfff", 420, 351, 34.2, 264, 247, 35.5],
+    [1, "53", "Pale Lavender", "e4dcff", 429, 393, 60.1, 287, 302, 61.9],
+    [1, "54", "Special Lavender", "e6c7ff", 424, 377, 48.8, 278, 279, 50.4],
+    [1, "55", "Lilac", "c0aafd", 385, 361, 33, 243, 253, 36.4],
+    [1, "56", "Dark Amethyst", "8c2fff", 254, 176, 4.6, 165, 102, 6.7],
+    [1, "57", "Lavender", "b482ff", 371, 315, 21.1, 226, 201, 23.6],
+    [1, "58", "Deep Lavender", "933ffd", 335, 245, 10.1, 199, 140, 11.9],
+    [1, "59", "Indigo", "7200ff", 228, 126, 1.2, 160, 71, 1.9],
+    [1, "61", "Mist Blue", "d3eaff", 406, 401, 60.8, 272, 305, 64.9],
+    [1, "62", "Booster Blue", "a1ceff", 373, 390, 39.6, 248, 278, 44],
+    [1, "63", "Pale Blue", "a4d3ff", 387, 395, 50.9, 255, 294, 56],
+    [1, "64", "Light Steel Blue", "50aefd", 290, 341, 21.2, 189, 225, 27.3],
+    [1, "65", "Daylight Blue", "00a9ff", 283, 352, 25.1, 188, 235, 32.5],
+    [1, "66", "Cool Blue", "94eaff", 390, 410, 58.9, 264, 311, 64.3],
+    [1, "67", "Light Sky Blue", "14a9ff", 253, 331, 20, 173, 216, 27.4],
+    [1, "68", "Parry Sky Blue", "447dff", 183, 255, 9.9, 145, 164, 16.1],
+    [1, "69", "Brilliant Blue", "00a3f7", 181, 324, 13.4, 149, 212, 20.6],
+    [1, "70", "Nile Blue", "6ce5ff", 323, 399, 34, 215, 288, 41.2],
+    [1, "71", "Sea Blue", "0096c7", 261, 383, 21.6, 181, 267, 28.8],
+    [1, "72", "Azure Blue", "55ccff", 284, 390, 31.2, 196, 269, 39.8],
+    [1, "73", "Peacock Blue", "00a4b8", 274, 418, 24.2, 191, 306, 31.5],
+    [1, "74", "Night Blue", "4200ff", 124, 151, 2.8, 130, 110, 6],
+    [1, "75", "Twilight Blue", "007aac", 173, 343, 10.2, 145, 229, 15.8],
+    [1, "76", "Light Green Blue", "005773", 147, 333, 5.9, 128, 235, 9.8],
+    [1, "78", "Trudy Blue", "6f6fff", 290, 308, 16.6, 186, 196, 21.5],
+    [1, "79", "Bright Blue", "1626ff", 161, 197, 5.5, 137, 131, 9.9],
+    [1, "80", "Primary Blue", "0048ff", 157, 209, 5.9, 141, 132, 10.5],
+    [1, "81", "Urban Blue", "486fff", 215, 258, 9.5, 156, 161, 14.3],
+    [1, "82", "Surprise Blue", "4f34f8", 208, 212, 5, 151, 132, 8.1],
+    [1, "83", "Medium Blue", "0228ec", 149, 158, 3, 134, 112, 5.9],
+    [1, "84", "Zephyr Blue", "5767ff", 229, 258, 8.7, 162, 158, 12.8],
+    [1, "85", "Deep Blue", "0049ce", 148, 157, 2.1, 132, 113, 4.2],
+    [1, "86", "Pea Green", "89fa19", 432, 512, 43.1, 354, 508, 44.9],
+    [1, "89", "Moss Green", "51f655", 363, 554, 28.4, 293, 528, 32.2],
+    [1, "90", "Dark Yellow Green", "007f06", 256, 661, 8.1, 222, 645, 10.3],
+    [1, "91", "Primary Green", "005e2c", 280, 561, 3.8, 179, 569, 5],
+    [1, "93", "Blue Green", "01a3a0", 311, 454, 22.7, 210, 366, 28.4],
+    [1, "94", "Kelly Green", "00985d", 251, 553, 16.4, 199, 466, 21.4],
+    [1, "95", "Medium Blue Green", "009c91", 180, 451, 9.2, 143, 342, 13.6],
+    [1, "96", "Lime", "f3ff6b", 480, 449, 84.5, 373, 434, 82.4],
+    [1, "303", "Warm Peach", "ff8a4a", 558, 389, 56.5, 450, 355, 46.3],
+    [1, "304", "Pale Apricot", "fabca9", 495, 400, 70.8, 363, 336, 65],
+    [1, "305", "Rose Gold", "f5bab8", 490, 398, 68.4, 356, 330, 63.3],
+    [1, "312", "Canary", "ffea00", 531, 458, 77.7, 474, 500, 69.7],
+    [1, "313", "Light Relief Yellow", "ffe462", 529, 443, 76.3, 452, 466, 68.5],
+    [1, "317", "Apricot", "ff7418", 552, 398, 56.5, 452, 373, 46.9],
+    [1, "318", "Mayan Sun", "ff6f29", 568, 381, 48.8, 464, 339, 38.4],
+    [1, "324", "Cherry Red", "f50f39", 605, 311, 28.2, 454, 235, 19.1],
+    [1, "331", "Shell Pink", "ff9d8d", 511, 382, 62.8, 369, 314, 56],
+    [1, "332", "Cherry Rose", "ff2957", 617, 329, 27.4, 494, 267, 18.4],
+    [1, "336", "Billington Pink", "ff73b7", 494, 354, 45.7, 332, 265, 41.3],
+    [1, "337", "True Pink", "ffafc2", 483, 368, 58.5, 329, 283, 54.3],
+    [1, "339", "Broadway Pink", "ff1283", 582, 288, 17.4, 387, 189, 12],
+    [1, "342", "Rose Pink", "ff1562", 637, 301, 16.8, 496, 225, 10.2],
+    [1, "343", "Neon Pink", "ff397f", 564, 315, 32.9, 393, 220, 24.2],
+    [1, "344", "Follies Pink", "ff05d3", 505, 299, 27.1, 310, 198, 23.3],
+    [1, "346", "Tropical Magenta", "ff2dd5", 535, 261, 16.9, 320, 150, 12.5],
+    [1, "347", "Belladonna Rose", "b101dd", 432, 180, 2.6, 223, 78, 2.2],
+    [1, "348", "Purple Jazz", "da2dff", 451, 255, 12.2, 250, 146, 11.5],
+    [1, "349", "Fisher Fuchsia", "f000ff", 511, 242, 11.2, 288, 128, 8.6],
+    [1, "351", "Lavender Mist", "efdcff", 441, 389, 60.9, 297, 299, 61.3],
+    [1, "353", "Lilly Lavender", "c4adff", 383, 341, 28.3, 236, 231, 31.5],
+    [1, "355", "Pale Violet", "a590ff", 332, 320, 19.2, 205, 206, 23.2],
+    [1, "356", "Middle Lavender", "c38dff", 398, 336, 26.5, 244, 227, 28.5],
+    [1, "357", "Royal Lavender", "8a2bff", 277, 187, 5.5, 172, 107, 7.6],
+    [1, "358", "Rose Indigo", "8e0aea", 320, 166, 3.9, 184, 87, 4.8],
+    [1, "359", "Medium Violet", "683fff", 227, 182, 5.1, 158, 109, 8],
+    [1, "361", "Hemsley Blue", "669efc", 261, 315, 14.6, 174, 203, 20],
+    [1, "363", "Aquamarine", "abe9ff", 359, 391, 62.2, 251, 306, 61.4],
+    [1, "366", "Jordan Blue", "29c0f9", 288, 374, 30.3, 194, 253, 38.7],
+    [1, "367", "Slate Blue", "44a5ff", 271, 336, 21.4, 181, 221, 28.4],
+    [1, "368", "Winkler Blue", "448aff", 249, 299, 14.6, 169, 192, 20.5],
+    [1, "369", "Tahitian Blue", "00c6ff", 231, 359, 22.7, 170, 237, 31.6],
+    [1, "370", "Italian Blue", "01cddf", 222, 438, 23.5, 172, 313, 32.3],
+    [1, "371", "Theatre Booster 1", "a3a8ff", 358, 365, 33.2, 228, 253, 38.2],
+    [1, "372", "Theatre Booster 2", "d9dcff", 405, 394, 52.7, 269, 296, 56.3],
+    [1, "373", "Theatre Booster 3", "e0e9fd", 431, 403, 71.7, 295, 316, 73.5],
+    [1, "374", "Sea Green", "01a4a6", 259, 437, 25.3, 189, 317, 33.1],
+    [1, "377", "Iris Purple", "7124ff", 228, 187, 5.7, 158, 113, 8.9],
+    [1, "382", "Congo Blue", "250070", 189, 103, 0.9, 147, 70, 1.8],
+    [1, "383", "Sapphire Blue", "0022d1", 163, 143, 2.3, 140, 98, 4.5],
+    [1, "384", "Midnight Blue", "0500d0", 146, 103, 1.6, 143, 75, 3.6],
+    [1, "385", "Royal Blue", "4f02cf", 162, 106, 1.2, 139, 80, 2.6],
+    [1, "386", "Leaf Green", "7bd300", 448, 408, 0.3, 313, 329, 0.3],
+    [1, "388", "Gaslight Green", "d0f54e", 452, 468, 67.4, 351, 453, 68.6],
+    [1, "389", "Chroma Green", "29f433", 321, 571, 31.2, 246, 569, 38.3],
+    [1, "392", "Pacific Green", "009493", 262, 452, 22.4, 190, 337, 29.2],
+    [1, "393", "Emerald Green", "007150", 213, 499, 13.3, 169, 386, 18.3],
+    [1, "395", "Teal Green", "00726a", 212, 499, 13, 167, 391, 18],
+    [1, "398", "Neutral Grey", "b0b4b9", 442, 409, 41, 308, 331, 41.5],
+    [2, "06", "No Color Straw", "fcfadb", 457, 415, 87.1, 326, 347, 86.1],
+    [2, "08", "Pale Gold", "ffe0b8", 477, 419, 77.2, 351, 370, 74.5],
+    [2, "12", "Straw", "fff64d", 512, 463, 80.5, 440, 503, 75.2],
+    [2, "16", "Light Amber", "ffc47d", 529, 417, 67.6, 428, 383, 58.5],
+    [2, "17", "Light Flame", "ff934b", 543, 400, 57.6, 437, 361, 48.2],
+    [2, "18", "Flame", "ff9343", 543, 407, 55.1, 445, 376, 46.3],
+    [2, "34", "Floral Pink", "ff8d8d", 519, 368, 47.5, 372, 297, 41.3],
+    [2, "37", "Pale Rose Pink", "f7b1cb", 473, 373, 57, 321, 288, 54.1],
+    [2, "41", "Salmon", "ff5d30", 630, 346, 30.3, 564, 325, 20.4],
+    [2, "42", "Deep Salmon", "ff1c26", 647, 317, 16.7, 552, 273, 10.4],
+    [2, "44", "Middle Rose", "ff33b5", 525, 314, 33, 342, 215, 27],
+    [2, "51", "Surprise Pink", "e6cbff", 438, 380, 53.3, 291, 286, 53.8],
+    [2, "60", "No Color Blue", "ccd8ff", 397, 392, 48.9, 263, 290, 52.7],
+    [2, "77", "Green Blue", "014e95", 162, 273, 6, 138, 179, 9.9],
+    [2, "87", "Pale Yellow Green", "f0ffba", 449, 431, 73.5, 326, 374, 74.2],
+    [2, "88", "Light Green", "dcfe92", 450, 452, 68.7, 338, 417, 70],
+    [2, "92", "Turquoise", "19ffc1", 341, 462, 42.2, 244, 368, 49.4],
+    [2, "97", "Light Grey", "c0bfc0", 451, 411, 44.7, 317, 340, 44.7],
+    [2, "98", "Medium Grey", "8f8989", 457, 408, 23.7, 320, 345, 23.7],
+    [2, "99", "Chocolate", "d08864", 503, 404, 32.4, 378, 359, 29.7],
+    [2, "302", "Pale Bastard Amber", "fee5cf", 467, 408, 81, 332, 342, 79],
+    [2, "310", "Daffodil", "ffef4f", 495, 452, 82.3, 399, 459, 78.7],
+    [2, "316", "Gallo Gold", "f7aa4f", 528, 412, 58.8, 420, 398, 52.4],
+    [2, "321", "Soft Golden Amber", "ff943c", 562, 401, 43.8, 477, 407, 36.5],
+    [2, "325", "Henna Sky", "e32b0c", 633, 350, 15.6, 573, 368, 11],
+    [2, "333", "Blush Pink", "f9c5d8", 458, 386, 71.7, 319, 306, 63.4],
+    [2, "360", "Clearwater", "c9d1ff", 390, 377, 54, 271, 290, 48.6],
+    [2, "362", "Tipton Blue", "a7bcff", 365, 374, 35.8, 236, 262, 40.5],
+    [2, "364", "Blue Bell", "8ca9ff", 333, 355, 26.7, 215, 236, 31.8],
+    [2, "365", "Tharon Delft Blue", "909fff", 336, 343, 35, 235, 245, 30.7],
+    [2, "375", "Cerulean Blue", "00b5de", 237, 419, 22.6, 179, 293, 30.7],
+    [2, "376", "Bermuda Blue", "0087b1", 257, 377, 15, 177, 259, 20.3],
+    [2, "378", "Alice Blue", "8474fd", 297, 282, 11.8, 191, 167, 14.8],
+    [2, "381", "Baldassari Blue", "391de6", 202, 180, 3.4, 160, 101, 4.7],
+    [2, "397", "Pale Grey", "d4d3d3", 452, 410, 62, 318, 337, 61.8],
+    [2, "2001", "Storaro Red", "e10700", 677, 316, 14.5, 648, 306, 8.5],
+    [2, "2002", "Storaro Orange", "ff6c00", 591, 385, 34.7, 522, 400, 27.1],
+    [2, "2003", "Storaro Yellow", "ffcb04", 550, 437, 69.8, 494, 467, 59.6],
+    [2, "2004", "Storaro Green", "1f9201", 277, 629, 9.2, 224, 631, 11.7],
+    [2, "2005", "Storaro Cyan", "0095a8", 239, 441, 15.9, 178, 323, 21.5],
+    [2, "2006", "Storaro Azure", "0048ff", 160, 210, 5.9, 143, 133, 10.5],
+    [2, "2007", "Storaro Blue", "3a54ff", 259, 267, 8.1, 181, 154, 10.8],
+    [2, "2008", "Storaro Indigo", "4100d4", 233, 164, 1.7, 171, 87, 2.6],
+    [2, "2009", "Storaro Violet", "630091", 417, 231, 2.9, 228, 125, 2.9],
+    [2, "3114", "UV Filter", "ffffff", 458, 411, 85.4, 323, 344, 84.8],
+    [2, "3150", "Industrial Vapor", "d9d473", 488, 428, 45.2, 372, 403, 43.4],
+    [2, "3152", "Urban Vapor", "f5802c", 588, 392, 29.9, 588, 392, 29.9],
+    [2, "3202", "Full Blue CTB", "909fff", 362, 364, 27.2, 236, 247, 30.7],
+    [2, "3203", "Three Quarter Blue CTB", "b4beff", 385, 381, 35.9, 253, 271, 39.2],
+    [2, "3204", "Half Blue CTB", "c9d1ff", 408, 391, 45.9, 272, 292, 48.6],
+    [2, "3206", "Third Blue CTB", "d6dcff", 420, 394, 51.6, 282, 299, 53.8],
+    [2, "3208", "Quarter Blue CTB", "e8ecff", 432, 399, 58.4, 293, 311, 59.9],
+    [2, "3216", "Eighth Blue CTB", "eef1ff", 444, 404, 71.4, 306, 324, 72.1],
+    [2, "3220", "Double Blue CTB", "3a54ff", 259, 267, 8.1, 181, 154, 10.8],
+    [2, "3304", "Tough Plusgreen", "dcfe92", 453, 451, 68.4, 339, 419, 69.6],
+    [2, "3308", "Tough Minusgreen", "f7b1cb", 476, 372, 57.2, 322, 289, 54.3],
+    [2, "3309", "3/4 Minusgreen", "ffbfda", 473, 379, 64.3, 323, 299, 61.5],
+    [2, "3310", "Fluorofilter", "ff8170", 569, 382, 41.8, 464, 343, 33.1],
+    [2, "3313", "Tough 1/2 Minusgreen", "f9c5d8", 467, 386, 65.4, 320, 308, 63.4],
+    [2, "3314", "Tough 1/4 Minusgreen", "fbd7e3", 460, 397, 73.6, 318, 321, 72.5],
+    [2, "3315", "Tough 1/2 Plusgreen", "f0ffba", 452, 430, 74, 326, 375, 74.8],
+    [2, "3316", "Tough 1/4 Plusgreen", "f2fdca", 455, 418, 79.6, 323, 354, 79.6],
+    [2, "3317", "Tough 1/8 Plusgreen", "f9ffe3", 457, 413, 82.2, 323, 347, 81.9],
+    [2, "3318", "Tough 1/8 Minusgreen", "fdebf3", 459, 403, 77.1, 321, 330, 76.1],
+    [2, "3405", "Roscosun 85 N.3", "b16b2b", 532, 413, 32.2, 429, 409, 28.7],
+    [2, "3406", "Roscosun 85 N.6", "925324", 544, 407, 17.1, 448, 406, 14.9],
+    [2, "3407", "Roscosun CTO", "f78d1f", 544, 407, 51.9, 443, 408, 45.2],
+    [2, "3408", "Roscosun 1/2 CTO", "fcc286", 503, 414, 68.4, 379, 384, 63.8],
+    [2, "3409", "Roscosun 1/4 CTO", "ffe2b5", 476, 411, 76.9, 343, 357, 74.4],
+    [2, "3410", "Roscosun 1/8 CTO", "fff1da", 465, 410, 80.3, 330, 346, 78.9],
+    [2, "3411", "Roscosun 3/4 CTO", "f7aa4f", 531, 409, 60, 420, 400, 53.4],
+    [2, "3441", "Full Straw (CTS)", "f7b14f", 534, 414, 60.8, 431, 416, 54],
+    [2, "3442", "Half Straw (1/2 CTS)", "ffd3a8", 498, 419, 70.8, 376, 391, 66.8],
+    [2, "3443", "Quarter Straw (1/4 CTS)", "ffe7d1", 472, 415, 79.2, 341, 361, 77.2],
+    [2, "3444", "Eighth Straw (1/8 CTS)", "fff2e6", 463, 411, 81.4, 329, 348, 80.2],
+    [2, "4215", "CalColor 15 Blue", "cac9ff", 423, 389, 51.8, 281, 295, 54],
+    [2, "4230", "CalColor 30 Blue", "a298ff", 391, 366, 34.3, 250, 258, 37.3],
+    [2, "4260", "CalColor 60 Blue", "755fff", 338, 311, 16.1, 211, 194, 19],
+    [2, "4290", "CalColor 90 Blue", "5722f1", 265, 220, 6.2, 175, 124, 8.5],
+    [2, "4307", "CalColor 7.5 Cyan", "f0fbff", 438, 412, 77.8, 304, 334, 79.5],
+    [2, "4315", "CalColor 15 Cyan", "e7f5f8", 427, 416, 70.6, 296, 334, 73.3],
+    [2, "4330", "CalColor 30 Cyan", "b9e3ec", 400, 421, 63.3, 275, 330, 68.3],
+    [2, "4360", "CalColor 60 Cyan", "6ccbda", 350, 436, 46.6, 243, 333, 54],
+    [2, "4390", "CalColor 90 Cyan", "3fbaca", 302, 443, 34.8, 215, 330, 43],
+    [2, "4415", "CalColor 15 Green", "cbff9d", 448, 437, 72.4, 325, 385, 73.7],
+    [2, "4430", "CalColor 30 Green", "97f459", 438, 469, 59.2, 331, 442, 61.7],
+    [2, "4460", "CalColor 60 Green", "40dc00", 415, 517, 41.3, 332, 525, 44.6],
+    [2, "4490", "CalColor 90 Green", "27b900", 388, 562, 24.7, 324, 582, 27.4],
+    [2, "4515", "CalColor 15 Yellow", "fffcd2", 470, 426, 87.8, 344, 382, 86.4],
+    [2, "4530", "CalColor 30 Yellow", "fffac3", 482, 439, 84, 368, 421, 81.9],
+    [2, "4560", "CalColor 60 Yellow", "fff685", 500, 456, 82.9, 408, 480, 79.4],
+    [2, "4590", "CalColor 90 Yellow", "fff32b", 512, 460, 80.4, 434, 501, 75.5],
+    [2, "4615", "CalColor 15 Red", "f5bbb0", 482, 399, 68.7, 342, 339, 65.7],
+    [2, "4630", "CalColor 30 Red", "f5ad9f", 515, 391, 55.1, 379, 350, 50],
+    [2, "4660", "CalColor 60 Red", "ff7859", 567, 377, 40.3, 452, 365, 33.2],
+    [2, "4690", "CalColor 90 Red", "ff2b2b", 614, 357, 29.6, 532, 361, 21.8],
+    [2, "4715", "CalColor 15 Magenta", "f8c1d9", 464, 381, 62.1, 314, 299, 60.5],
+    [2, "4730", "CalColor 30 Magenta", "f5a3c7", 477, 355, 46.5, 314, 264, 43.7],
+    [2, "4760", "CalColor 60 Magenta", "f173ac", 499, 307, 26.2, 311, 203, 22.8],
+    [2, "4790", "CalColor 90 Magenta", "ec008c", 508, 291, 21.1, 312, 184, 17.6],
+    [2, "4815", "CalColor 15 Pink", "f8bac7", 475, 389, 66.5, 330, 317, 63.8],
+    [2, "4830", "CalColor 30 Pink", "f599ab", 502, 372, 52.2, 349, 302, 47.5],
+    [2, "4860", "CalColor 60 Pink", "f27089", 539, 354, 40, 383, 291, 33.8],
+    [2, "4890", "CalColor 90 Pink", "ef486b", 583, 339, 30.1, 438, 287, 23],
+    [2, "4915", "CalColor 15 Lavender", "e0b9fb", 443, 381, 52.3, 295, 290, 52.5],
+    [2, "4930", "CalColor 30 Lavender", "d396ff", 440, 359, 37.9, 284, 258, 37.9],
+    [2, "4960", "CalColor 60 Lavender", "b356f4", 423, 306, 18.2, 256, 191, 18.3],
+    [2, "4990", "CalColor 90 Lavender", "9900e0", 381, 257, 9, 224, 142, 9.5]
+  ].map(([g, num, nom, hex, ...m]) => ({ id: "lsx"[g] + num.toLowerCase(), g, num, nom, hex: "#" + hex, halogene: { x: m[0] / 1e3, y: m[1] / 1e3, t: m[2] }, jour: { x: m[3] / 1e3, y: m[4] / 1e3, t: m[5] } }));
+
+  // ../../home/user/allinlight/js/couleur.js
+  var coul = { sens: "filtre", lumiere: "halogene", fid: null, sys: null, niveaux: {}, q: "", gamme: "", teinte: "" };
+  var filtreId = (id) => FILTRES.find((f) => f.id === id);
+  var LUMIERES = { halogene: "Halogène", jour: "Lumière du jour" };
+  var SYSTEMES = ["RGB", "RGBW", "RGBH", "RGBA", "RGBL", "RGBWA", "RGBAL", "RGBAM", "CMJ", "GEL"];
+  var nomSysteme = (k) => k === "CMJ" ? "Trichromie CMJ" : k === "GEL" ? "Aucun, filtre à poser" : ["RGB", ...[...k.slice(3)].map((x) => LEDS[x].nom.toLowerCase())].join(" + ");
+  var sources = (f) => coul.sys === "CMJ" ? sourcesCmj(f?.ct || 6500) : sourcesLed(coul.sys);
+  var pastille = (hex, c = "") => `<span class="pastille ${c}" style="background:${hex}"></span>`;
+  var nomFiltre = (x) => `<span class="marque">${GAMMES[x.g]} ${e(x.num)}</span><br><strong>${e(x.nom)}</strong>`;
+  var pc = (v) => nb(v, v < 10 ? 1 : 0) + " %";
+  var TEINTES = ["Rouge", "Orange", "Jaune", "Vert", "Cyan", "Bleu", "Violet", "Rose", "Pâle ou neutre"];
+  function teinte(x) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(x.hex.slice(i, i + 2), 16)), M = Math.max(r, g, b), d = M - Math.min(r, g, b);
+    if (d < M * 0.16) return "Pâle ou neutre";
+    const h = (M === r ? (g - b) / d + 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 % 360;
+    return h < 12 || h >= 348 ? "Rouge" : h < 42 ? "Orange" : h < 68 ? "Jaune" : h < 160 ? "Vert" : h < 198 ? "Cyan" : h < 250 ? "Bleu" : h < 288 ? "Violet" : "Rose";
+  }
+  function listeFiltres() {
+    const m = coul.q.trim().split(/\s+/).map(slug).filter(Boolean);
+    const r = FILTRES.filter((x) => (coul.gamme === "" || x.g === +coul.gamme) && (!coul.teinte || teinte(x) === coul.teinte) && m.every((q) => /^\d+$/.test(q) ? x.num.replace(/^0+/, "").startsWith(q.replace(/^0+/, "")) : slug(`${GAMMES[x.g]} ${x.num} ${x.nom}`).includes(q)));
+    return `<p class="petit doux" role="status">${r.length} filtre${r.length > 1 ? "s" : ""}</p>${r.map((x) => `<button data-a="coul-filtre" data-k="${x.id}">${pastille(x.hex)}<span>${nomFiltre(x)}</span><span class="petit doux">${pc(x[coul.lumiere].t)}</span></button>`).join("") || '<p class="vide">Aucun filtre ne correspond.</p>'}`;
+  }
+  function choisirFiltre() {
+    coul.q = "";
+    const op2 = (l, v, tous) => `<option value="">${tous}</option>` + l.map(([k, n]) => `<option value="${k}" ${String(k) === v ? "selected" : ""}>${n}</option>`).join("");
+    boite(`<div class="barre entre haut"><h2>Choisir un filtre</h2><button class="nu" data-a="fermer">Fermer</button></div><input id="cf-q" data-c="cf" data-k="q" type="search" placeholder="Numéro ou nom, par exemple 201" aria-label="Rechercher un filtre" autocomplete="off">
+  <div class="champs"><select data-c="cf" data-k="gamme" aria-label="Gamme">${op2(GAMMES.map((n, i) => [i, n]), coul.gamme, "Toutes les gammes")}</select><select data-c="cf" data-k="teinte" aria-label="Teinte">${op2(TEINTES.map((t) => [t, t]), coul.teinte, "Toutes les teintes")}</select></div><div class="choix filtres-l" id="cf-l">${listeFiltres()}</div>`);
+    $("#cf-q").focus();
+  }
+  var proximite = (d) => d < 8e-3 ? "Très proche" : d < 0.02 ? "Proche" : d < 0.045 ? "Voisin" : "Éloigné";
+  var voisins = (cible, sauf, n) => FILTRES.filter((x) => x.id !== sauf).map((x) => ({ x, d: ecartCouleur(cible, x[coul.lumiere]) })).sort((a, b) => a.d - b.d).slice(0, n);
+  var tableFiltres = (l) => `<table class="tab nuances"><thead><tr><th><span class="cache">Couleur</span></th><th>Filtre</th><th>Ressemblance</th><th class="num">Transmission</th></tr></thead><tbody>${l.map(({ x, d }) => `<tr><td>${pastille(x.hex)}</td><td><a href="${lienFiltre(x.id)}" data-a="coul-voir">${nomFiltre(x)}</a></td><td>${proximite(d)}</td><td class="num">${pc(x[coul.lumiere].t)}</td></tr>`).join("")}</tbody></table>`;
+  var lienFiltre = (id) => `#colorlab/${encodeURIComponent(coul.fid || "")}/${id}`;
+  var barres = (S, d) => `<div class="niveaux">${S.map((s2, i) => {
+    const v = s2.retire ? 1 - d[i] : d[i];
+    return `<div><span>${s2.nom}</span><span class="jauge" aria-hidden="true"><i class="k-${s2.k}" style="width:${v * 100}%"></i></span><strong>${nb(v * 100)} %</strong><span class="dmx">${Math.round(v * 255)}</span></div>`;
+  }).join("")}</div>`;
+  function versProjecteur(x, f) {
+    const m = x[coul.lumiere], autres = `<h2>Filtres de couleur voisine</h2>${tableFiltres(voisins(m, x.id, 6))}`;
+    if (coul.sys === "GEL") return `<h2>Pose le filtre devant le projecteur</h2><p>${f && /halog/i.test(f.src) ? "Sa lampe est halogène : la couleur sera celle du nuancier." : "Sur une source blanche, la couleur suit la température de couleur du projecteur."}</p>
+    <div class="chiffres deux"><div><strong>${pc(m.t)}</strong><span>Lumière qui traverse</span></div><div><strong>${f?.lm ? nb(f.lm * m.t / 100) + " lm" : "?"}</strong><span>Flux avec le filtre, environ</span></div></div>${autres}`;
+    const S = sources(f), r = reproduire(S, m), cmj = coul.sys === "CMJ", loin = r.ecart > 8e-3;
+    return `<div class="entre barre haut"><h2>Réglages de départ</h2><span class="petit doux">% et valeur DMX</span></div>${barres(S, r.d)}
+  ${loin ? `<div class="alerte"><p><strong>Couleur trop saturée pour ce mélange.</strong> Voici ce qui s’en approche le plus, ${r.ecart < 0.045 ? "un peu plus pâle" : "nettement plus pâle"}.</p></div>` : ""}
+  <div class="chiffres deux"><div><strong>${pc(m.t)}</strong><span>Transmission du filtre</span></div><div><strong>≈ ${pc(r.part * 100)}</strong><span>${cmj ? "Lumière restante du projecteur" : "Du flux, tout allumé"}</span></div></div>${autres}`;
+  }
+  var actuels = (S) => S.map((s2) => {
+    const v = (coul.niveaux[s2.k] ?? (s2.retire ? 0 : 255)) / 255;
+    return s2.retire ? 1 - v : v;
+  });
+  function resultatsCouleur() {
+    const f = fiche(coul.fid);
+    if (coul.sens === "filtre") {
+      const x = filtreId(coul.filtre);
+      return x ? versProjecteur(x, f) : '<p class="vide">Choisis un filtre : ses réglages s’affichent ici.</p>';
+    }
+    if (coul.sys === "GEL") return '<p class="vide">Ce projecteur n’a pas de mélange de couleurs. Choisis un autre système de couleur pour partir de ses valeurs.</p>';
+    const S = sources(f), c = melange(S, actuels(S));
+    return c ? `<div class="bande" style="background:${apercu(c, BLANCS[coul.lumiere])}" role="img" aria-label="Aperçu de la couleur"></div><h2>Filtres les plus proches</h2>${tableFiltres(voisins(c, null, 12))}` : '<p class="vide">Tout est à zéro : monte au moins une couleur.</p>';
+  }
+  function vCouleur(id, filtre2) {
+    const f = fiche(id), auto = f && systemeCouleur(f);
+    if (coul.fid !== (f?.id || null) || !coul.sys) {
+      coul.fid = f?.id || null;
+      coul.sys = auto || "RGB";
+    }
+    coul.filtre = filtreId(filtre2)?.id || null;
+    const x = filtreId(coul.filtre), versFiltre = coul.sens === "niveaux", S = coul.sys === "GEL" ? [] : sources(f);
+    const onglet = (k, t) => `<button data-a="coul-sens" data-k="${k}" aria-pressed="${coul.sens === k}">${t}</button>`;
+    const choixF = x ? `<section class="carte ref">${pastille(x.hex, "grande")}<div>${nomFiltre(x)}</div><button data-a="coul-choix">Changer</button></section>` : '<button class="place libre" data-a="coul-choix">Choisir un filtre</button>';
+    const liste2 = [.../* @__PURE__ */ new Set([...auto ? [auto] : [], ...SYSTEMES])];
+    const note = !f ? "Sans projecteur, le calcul prend une LED RGB courante." : !auto ? "La fiche ne détaille pas les couleurs de ce projecteur : choisis son système." : auto === "CMJ" ? "La fiche ne dit pas si ce projecteur a une trichromie. Vérifie avant de t’y fier." : "";
+    return `${entete("ColorLab", "Retrouver un filtre couleur avec un projecteur, ou le filtre qui ressemble à un réglage.")}
+  <div class="bascule sens-coul" role="group" aria-label="Sens">${onglet("filtre", "Filtre → projecteur")}${onglet("niveaux", "Projecteur → filtre")}</div>
+  <div class="banc couleur"><div>${versFiltre ? "" : choixF}${f ? reference(f, "coul-ref") : place(f, "coul-ref", "Choisir un projecteur (facultatif)")}
+  <section class="carte reglages"><label><span>Couleurs</span><select id="cl-sys" data-c="coul" data-k="sys">${liste2.map((k) => `<option value="${k}" ${k === coul.sys ? "selected" : ""}>${nomSysteme(k)}</option>`).join("")}</select></label>
+  <label><span>Filtre sur</span><select id="cl-lum" data-c="coul" data-k="lumiere">${Object.entries(LUMIERES).map(([k, n]) => `<option value="${k}" ${k === coul.lumiere ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+  ${versFiltre ? S.map((s2) => {
+      const v = coul.niveaux[s2.k] ?? (s2.retire ? 0 : 255);
+      return `<label><span>${s2.nom}</span><span class="regle"><input type="range" id="cl-${s2.k}" data-c="niveau" data-k="${s2.k}" min="0" max="255" value="${v}"><output id="clo-${s2.k}">${v}</output></span></label>`;
+    }).join("") : ""}
+  ${note ? `<p class="petit doux">${note}</p>` : ""}</section></div><section id="coul-r">${resultatsCouleur()}</section></div>
+  <details class="petit doux"><summary>D’où viennent ces valeurs</summary><p>Les filtres : mesures publiées par LEE et Rosco, sous halogène (3 200 K chez LEE, 2 856 K chez Rosco) et en lumière du jour (environ 6 500 K). Chez LEE, neuf valeurs qui contredisaient le spectre du filtre ont été recalculées à partir de ce spectre.</p><p>Le projecteur : un calcul avec des LED courantes ou une trichromie idéale, pas une mesure de cette machine. C’est un point de départ, à finir à l’œil. Les couleurs à l’écran sont indicatives.</p></details>`;
+  }
+
   // ../../home/user/allinlight/js/app.js
   var aller = (h) => {
     location.hash === h ? dessiner() : location.hash = h;
@@ -923,9 +1601,10 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
     hanglab: vHang,
     dmxcount: vDmx,
     dipswitch: vDip,
+    colorlab: vCouleur,
     reglages: vReglages
   };
-  var RUBRIQUE = { "": "accueil", projecteurs: "catalogue", marque: "catalogue", fiche: "catalogue", modif: "catalogue", nouvelle: "catalogue", comparelab: "tools", equalab: "tools", beamlab: "tools", hanglab: "tools", dmxcount: "tools", dipswitch: "tools" };
+  var RUBRIQUE = { "": "accueil", projecteurs: "catalogue", marque: "catalogue", fiche: "catalogue", modif: "catalogue", nouvelle: "catalogue", comparelab: "tools", equalab: "tools", beamlab: "tools", hanglab: "tools", dmxcount: "tools", dipswitch: "tools", colorlab: "tools" };
   function dessiner() {
     const [v, a, b, c] = route(), actif = document.activeElement?.id, vue = $("#vue");
     vue.innerHTML = Object.hasOwn(PAGES, v) ? PAGES[v](a, b, c) : RIEN;
@@ -1002,6 +1681,7 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
     p[i] = id;
     aller("#comparelab/" + [p[0] || "", p[1] || ""].join("/").replace(/\/$/, ""));
   };
+  var allerCouleur = (f, x) => aller("#colorlab/" + [f, x].map((v) => encodeURIComponent(v || "")).join("/").replace(/\/$/, ""));
   var ACTIONS = {
     fermer,
     // Le retour rend sa place dans la page : il ne doit pas compter comme un clic vers une nouvelle page.
@@ -1060,6 +1740,22 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
       fermer();
       aller("#beamlab/" + id);
     }),
+    "coul-choix": () => choisirFiltre(),
+    "coul-filtre": (b) => {
+      fermer();
+      allerCouleur(coul.fid, b.dataset.k);
+    },
+    "coul-ref": () => choisirProjecteur("Projecteur", (id) => {
+      fermer();
+      allerCouleur(id, coul.filtre);
+    }),
+    "coul-sens": (b) => {
+      coul.sens = b.dataset.k;
+      dessiner();
+    },
+    "coul-voir": () => {
+      coul.sens = "filtre";
+    },
     ajout: () => choisirProjecteur("Ajouter un projecteur", (id) => {
       fermer();
       const q = ajouter(ici(), id);
@@ -1210,6 +1906,9 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
   var adresseSaisie = (t) => /^\s*\d+\s*$/.test(t.value) && +t.value >= 1 && +t.value <= 512 ? +t.value : null;
   var BORNES = { cos: [0.3, 1], marge: [10, 100], calibre: [1, 400], univers: [1, 9999], depart: [1, 512], kgAccroche: [0, 100], kgPont: [0, 2e4] };
   var CHANGE = {
+    coul: (t) => {
+      coul[t.dataset.k] = t.value;
+    },
     pont: (t) => {
       const k = t.dataset.k, n = lireNb(t.value), [a, b] = BORNES[k];
       if (n == null || n < a || n > b) toast(`Entre ${nb(a, 1)} et ${nb(b)}`);
@@ -1280,6 +1979,15 @@ details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:500}
       reglerDip(a);
       $("#dip-r").innerHTML = resultatDip();
       $("#dip-s").innerHTML = suiteDip();
+    },
+    cf: (t) => {
+      coul[t.dataset.k] = t.value;
+      $("#cf-l").innerHTML = listeFiltres();
+    },
+    niveau: (t) => {
+      coul.niveaux[t.dataset.k] = +t.value;
+      $("#clo-" + t.dataset.k).textContent = t.value;
+      $("#coul-r").innerHTML = resultatsCouleur();
     },
     eq: (t) => {
       const k = t.dataset.k, p = eq.plages[k], i = +t.dataset.b, v = +t.value;

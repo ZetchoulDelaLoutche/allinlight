@@ -2,6 +2,7 @@
 import * as S from './sync.js';
 import * as K from './catalogue.js';
 import * as O from './outils.js';
+import * as L from './couleur.js';
 import { adresseDepuisDip, dipDepuisAdresse } from './calculs.js';
 import { $, e, nb, s, slug, lireNb, nomF, fiche, toast, boite, fermer, confirmer, choisirProjecteur, choixSaisi, choisi, basculerFavori, listeFavoris, pont, dmx, dip, sauverListes, ajouter, reduirePhoto } from './commun.js';
 
@@ -21,9 +22,9 @@ const RIEN = '<h1>Introuvable</h1><div class="vide"><p>Cette page ou cette fiche
 const PAGES = {
   '': K.vAccueil, accueil: K.vAccueil, catalogue: K.vMarques, projecteurs: () => K.vListe(), marque: m => S.etat.fiches.some(f => f.marque === m) ? K.vListe(m) : RIEN,
   fiche: id => fiche(id) ? K.vFiche(fiche(id)) : RIEN, favoris: K.vFavoris, modif: id => fiche(id) ? K.vForm(fiche(id)) : RIEN, nouvelle: () => K.vForm({ id: '', type: 'Spot', modes: [] }),
-  tools: O.vTools, comparelab: O.vCompare, equalab: O.vEqua, beamlab: O.vBeam, hanglab: O.vHang, dmxcount: O.vDmx, dipswitch: O.vDip, reglages: vReglages,
+  tools: O.vTools, comparelab: O.vCompare, equalab: O.vEqua, beamlab: O.vBeam, hanglab: O.vHang, dmxcount: O.vDmx, dipswitch: O.vDip, colorlab: L.vCouleur, reglages: vReglages,
 };
-const RUBRIQUE = { '': 'accueil', projecteurs: 'catalogue', marque: 'catalogue', fiche: 'catalogue', modif: 'catalogue', nouvelle: 'catalogue', comparelab: 'tools', equalab: 'tools', beamlab: 'tools', hanglab: 'tools', dmxcount: 'tools', dipswitch: 'tools' };
+const RUBRIQUE = { '': 'accueil', projecteurs: 'catalogue', marque: 'catalogue', fiche: 'catalogue', modif: 'catalogue', nouvelle: 'catalogue', comparelab: 'tools', equalab: 'tools', beamlab: 'tools', hanglab: 'tools', dmxcount: 'tools', dipswitch: 'tools', colorlab: 'tools' };
 function dessiner() {
   const [v, a, b, c] = route(), actif = document.activeElement?.id, vue = $('#vue');
   vue.innerHTML = Object.hasOwn(PAGES, v) ? PAGES[v](a, b, c) : RIEN;
@@ -75,6 +76,7 @@ function reglerDip(a) {
 // ---------- Actions ----------
 const ici = () => route()[0] === 'dmxcount' ? dmx : pont; // la liste de l'outil ouvert
 const cmp = (i, id) => { const p = route().slice(1); p[i] = id; aller('#comparelab/' + [p[0] || '', p[1] || ''].join('/').replace(/\/$/, '')); };
+const allerCouleur = (f, x) => aller('#colorlab/' + [f, x].map(v => encodeURIComponent(v || '')).join('/').replace(/\/$/, ''));
 const ACTIONS = {
   fermer,
   // Le retour rend sa place dans la page : il ne doit pas compter comme un clic vers une nouvelle page.
@@ -94,6 +96,10 @@ const ACTIONS = {
   'cmp-inverse': () => { const [, a, b] = route(); aller(`#comparelab/${b}/${a}`); },
   'eq-ref': () => choisirProjecteur('Projecteur de référence', id => { fermer(); aller('#equalab/' + [id, ...route().slice(2)].join('/')); }), 'eq-plus': () => { O.eq.n += 40; $('#eq-r').innerHTML = O.resultatsEq(); },
   'beam-ref': () => choisirProjecteur('Projecteur', id => { fermer(); aller('#beamlab/' + id); }),
+  'coul-choix': () => L.choisirFiltre(),
+  'coul-filtre': b => { fermer(); allerCouleur(L.coul.fid, b.dataset.k); },
+  'coul-ref': () => choisirProjecteur('Projecteur', id => { fermer(); allerCouleur(id, L.coul.filtre); }),
+  'coul-sens': b => { L.coul.sens = b.dataset.k; dessiner(); }, 'coul-voir': () => { L.coul.sens = 'filtre'; },
   ajout: () => choisirProjecteur('Ajouter un projecteur', id => { fermer(); const q = ajouter(ici(), id); dessiner(); $('[data-a=ajout]').focus({ preventScroll: true }); toast(`${q} × ${fiche(id).modele}`); }),
   vider: async () => { const l = ici(); if (await confirmer('Vider la liste ?', `Tous les projecteurs seront retirés de ${l === dmx ? 'DMX Count. HangLab' : 'HangLab. DMX Count'} n’est pas touché.`, 'Vider')) { l.lignes = []; sauverListes(); dessiner(); } },
   // À zéro, la ligne reste avec son mode : seule la corbeille la retire.
@@ -135,6 +141,7 @@ const OK = {
 const adresseSaisie = t => /^\s*\d+\s*$/.test(t.value) && +t.value >= 1 && +t.value <= 512 ? +t.value : null;
 const BORNES = { cos: [.3, 1], marge: [10, 100], calibre: [1, 400], univers: [1, 9999], depart: [1, 512], kgAccroche: [0, 100], kgPont: [0, 20000] };
 const CHANGE = {
+  coul: t => { L.coul[t.dataset.k] = t.value; },
   pont: t => { const k = t.dataset.k, n = lireNb(t.value), [a, b] = BORNES[k]; if (n == null || n < a || n > b) toast(`Entre ${nb(a, 1)} et ${nb(b)}`); else ici()[k] = k === 'univers' || k === 'depart' ? Math.round(n) : n; },
   q: t => { const n = lireNb(t.value); if (n != null) ici().lignes[t.dataset.i].q = Math.min(999, Math.round(n)); },
   dip: t => { if (!adresseSaisie(t)) toast('Entre une adresse de 1 à 512'); },
@@ -167,6 +174,8 @@ function saisirBorne(t) {
 }
 const DIRECT = {
   dip: t => { const a = adresseSaisie(t); if (!a) return; reglerDip(a); $('#dip-r').innerHTML = O.resultatDip(); $('#dip-s').innerHTML = O.suiteDip(); },
+  cf: t => { L.coul[t.dataset.k] = t.value; $('#cf-l').innerHTML = L.listeFiltres(); },
+  niveau: t => { L.coul.niveaux[t.dataset.k] = +t.value; $('#clo-' + t.dataset.k).textContent = t.value; $('#coul-r').innerHTML = L.resultatsCouleur(); },
   eq: t => { const k = t.dataset.k, p = O.eq.plages[k], i = +t.dataset.b, v = +t.value; p[i] = i ? Math.max(v, p[0]) : Math.min(v, p[1]); majCurseur(k); },
   'eq-actif': t => { O.eq.actifs[t.dataset.k] = t.checked; $('#eq-r').innerHTML = O.resultatsEq(); },
   'eq-fav': t => { O.eq.fav = t.checked; $('#eq-r').innerHTML = O.resultatsEq(); },

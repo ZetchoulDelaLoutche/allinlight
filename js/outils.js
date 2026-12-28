@@ -3,19 +3,19 @@ import * as S from './sync.js';
 import * as C from './calculs.js';
 import { e, nb, s, nomF, val, statut, fiche, estFavori, pont, dmx, dip, ICONES, LABS, coeur } from './commun.js';
 
-const entete = (nom, texte) => `<p class="fil"><a href="#tools">Tools</a> / ${nom}</p><h1>${nom}</h1><p class="doux">${texte}</p>`;
+export const entete = (nom, texte) => `<p class="fil"><a href="#tools">Tools</a> / ${nom}</p><h1>${nom}</h1><p class="doux">${texte}</p>`;
 const lien = f => `<a href="#fiche/${e(f.id)}">${e(nomF(f))}</a>`;
 
 export const vTools = () => `<h1>Tools</h1><p class="doux">Chaque outil part d’un projecteur du catalogue. Tu peux aussi les ouvrir directement depuis une fiche.</p>
   <div class="grille portes">${LABS.map(([k, n, t]) => `<a class="carte" href="#${k}">${ICONES[k]}<h2>${n}</h2><span class="doux petit">${t}</span></a>`).join('')}</div>
-  <h2 style="margin-top:32px">Prévus ensuite</h2><p class="doux">Import MVR et ColorLab (correspondance des filtres couleur avec les valeurs RGB d’un projecteur).</p>`;
+  <h2 style="margin-top:32px">Prévus ensuite</h2><p class="doux">Import MVR.</p>`;
 
 // Emplacement d'un projecteur dans un outil : vide, ou rempli et remplaçable.
-const place = (f, a, titre) => f ? `<div class="carte place"><div class="tete"><span class="marque">${e(f.marque)}</span>${coeur(f)}</div><h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><p class="petit doux">${e(f.type)} ${statut(f)}</p><button data-a="${a}">Changer</button></div>`
+export const place = (f, a, titre) => f ? `<div class="carte place"><div class="tete"><span class="marque">${e(f.marque)}</span>${coeur(f)}</div><h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><p class="petit doux">${e(f.type)} ${statut(f)}</p><button data-a="${a}">Changer</button></div>`
   : `<button class="place libre" data-a="${a}">${titre}</button>`;
 
 // Le projecteur de départ d'un outil, sur une seule ligne.
-const reference = (f, a) => `<section class="carte ref"><div><span class="marque">${e(f.marque)}</span> <h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><br><span class="petit doux">${val.lm(f)} · ${val.kg(f)} · ${val.w(f)} · ${val.zoom(f)}</span></div>${coeur(f)}<button data-a="${a}">Changer</button></section>`;
+export const reference = (f, a) => `<section class="carte ref"><div><span class="marque">${e(f.marque)}</span> <h2><a href="#fiche/${e(f.id)}">${e(f.modele)}</a></h2><br><span class="petit doux">${val.lm(f)} · ${val.kg(f)} · ${val.w(f)} · ${val.zoom(f)}</span></div>${coeur(f)}<button data-a="${a}">Changer</button></section>`;
 
 // ---------- CompareLab ----------
 const LONGS = { 'P Max': 'Puissance maximale', 'Temp Couleur': 'Température de couleur' };

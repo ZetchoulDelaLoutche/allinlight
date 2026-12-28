@@ -48,6 +48,7 @@ export const ICONES = {
   corbeille: trait('<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5"/>'),
   hanglab: trait('<path d="M3 5h18M3 9h18M3 9l4-4 4 4 4-4 4 4M8 9v4M16 9v4"/><path d="M5.5 18a2.5 2.5 0 0 1 5 0zM13.500 18a2.5 2.5 0 0 1 5 0z"/>'),
   dipswitch: trait('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 9v6M12 9v6M16.5 9v6"/><path d="M7.5 9v1.5M12 13.5V15M16.5 9v1.5" stroke-width="4"/>'),
+  colorlab: trait('<circle cx="12" cy="8.5" r="4.8"/><circle cx="8.3" cy="15" r="4.8"/><circle cx="15.7" cy="15" r="4.8"/>'),
   dmxcount: trait('<circle cx="12" cy="12" r="8"/><path d="M8.5 13h.01M10 9.5h.01M14 9.5h.01M15.5 13h.01M12 15.5h.01" stroke-width="2.6"/>'),
 };
 export const LABS = [
@@ -57,6 +58,7 @@ export const LABS = [
   ['hanglab', 'HangLab', 'Poids, puissance, courant et circuits d’un pont complet.'],
   ['dmxcount', 'DMX Count', 'Canaux, univers et adresses d’une liste de projecteurs.'],
   ['dipswitch', 'DipSwitch', 'Position des interrupteurs DIP pour une adresse DMX, et l’inverse.'],
+  ['colorlab', 'ColorLab', 'Retrouver un filtre LEE ou Rosco avec un projecteur, et l’inverse.'],
 ];
 
 // ---------- Favoris (sur cet appareil) ----------
